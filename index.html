@@ -131,6 +131,15 @@ main{max-width:1100px;margin:0 auto;padding:22px 20px 80px}
 .qtw{flex:1;display:flex;flex-direction:column;min-width:0}.qtw textarea{width:100%}
 .qprev{font-size:13px;color:var(--ink2);background:#f4faf6;border:1px dashed #bfe0cb;border-radius:8px;padding:4px 8px;margin-top:4px;line-height:1.6}
 .qprev b{color:var(--ink)}
+.csec .qitem.csub{padding-right:34px}
+.cphotos{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.cph{position:relative;width:150px;height:112px;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f6f7f6}
+.cph img{width:100%;height:100%;object-fit:cover}
+.cph .icon{position:absolute;top:4px;left:4px;background:#fff}
+.cph .qmv{position:absolute;bottom:4px;left:4px;flex-direction:row}
+.csec > .row{flex-wrap:wrap}
+@media (max-width:700px){.csec > .row > input{flex:1 1 100%!important}.csec .qitem.csub{padding-right:14px}}
+.cphadd{cursor:pointer;border-style:dashed;color:var(--green);font-weight:600}
 .qfmt{position:sticky;top:64px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .qauto{flex:1;background:var(--soft);border-radius:8px;padding:9px 11px;color:var(--ink2)}
 table.qpay{width:100%;border-collapse:collapse}
@@ -143,10 +152,10 @@ table.qpay{width:100%;border-collapse:collapse}
 .qfixed{background:#faf9f6}.qfixed ul,.qfixed ol{margin:6px 0 0;padding-right:20px;line-height:1.8;color:var(--ink2)}
 .dfoot{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
 .xc{display:grid;grid-template-columns:110px 1fr 1fr 32px;gap:6px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--soft)}
-.xc .em{grid-column:2/4}
+.xc .em{grid-column:2/3}
 .g3{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px 8px;align-items:center;padding:6px 0;border-top:1px solid var(--soft)}
 .g3:first-child{border-top:0}
-.g3 .em{grid-column:2/4}
+.g3 .em{grid-column:2/3}
 .em{direction:ltr;text-align:right}
 .xc .in{padding:7px 9px}
 .xcadd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
@@ -293,7 +302,7 @@ ol.steps-ol{margin:0;padding-right:20px;line-height:1.8}
   .hbtn{padding:8px 9px}
   .hlogo{height:36px;padding:2px 5px}
   .g2{grid-template-columns:1fr}
-  .g3{grid-template-columns:1fr 1fr}.g3 b{grid-column:1/-1}.g3 .em,.xc .em{grid-column:1/-1}
+  .g3{grid-template-columns:1fr 1fr}.g3 b{grid-column:1/-1}.g3 .em,.xc .em{grid-column:auto}.g3 .sp,.xc .sp{display:none}
   .task{flex-wrap:wrap}.task .t{flex:1 1 calc(100% - 40px)}.task .date{flex:1 1 0;min-width:0;margin-right:29px}
   .day{min-height:54px}.ev{font-size:0;height:5px;padding:0}
   .stats{grid-template-columns:1fr 1fr}.pipe{grid-template-columns:repeat(2,1fr)}.inspbox{grid-template-columns:1fr}.sitegrid{grid-template-columns:1fr}.xc,.xcadd,.xcrow{grid-template-columns:1fr 1fr}.xc .icon{justify-self:end}
@@ -476,7 +485,7 @@ function dueChip(d){
 }
 
 /* ===== storage ===== */
-const S = { projects:[], events:[], directory:[], quotes:[], mode:'loading', ro:false, assets:null, downloads:null, loaded:{} };
+const S = { projects:[], events:[], directory:[], quotes:[], checks:[], mode:'loading', ro:false, assets:null, downloads:null, loaded:{} };
 const UI = { cal:null, dirQ:'', archOpen:false, migrated:{}, autoT:{} };
 let fbAuth = null, fs = null;
 const Store = {
@@ -506,6 +515,7 @@ const Store = {
     this.listen('projects', a => { S.projects = a.sort((x,y) => (y.createdAt||0) - (x.createdAt||0)); setTimeout(migrate, 0); });
     this.listen('events', a => S.events = a);
     this.listen('quotes', a => { S.quotes = a.sort((x,y) => (y.createdAt||0) - (x.createdAt||0)); const sq = document.getElementById('sentQ'); if (sq) sq.innerHTML = sentQInner(); });
+    this.listen('checks', a => { S.checks = a.sort((x,y) => (y.createdAt||0) - (x.createdAt||0)); const sc = document.getElementById('sentC'); if (sc) sc.innerHTML = sentCInner(); });
     this.listen('directory', a => S.directory = a.sort((x,y) => String(x.name).localeCompare(String(y.name), 'he')));
   },
   save(){ try { localStorage.setItem('azc-he', JSON.stringify(this.local)); } catch(e){} },
@@ -577,6 +587,8 @@ function route(){
   if (h === 'insp') return {insp:true};
   if (h === 'docs') return {docs:true};
   if (h.startsWith('doc-')) return {doc:h.slice(4)};
+  if (h === 'chk') return {chk:''};
+  if (h.startsWith('chk-')) return {chk:h.slice(4)};
   const m = h.match(/^stage-([1-6])$/);
   return m ? {tab:+m[1]-1} : {home:true};
 }
@@ -586,9 +598,10 @@ const go = h => { if (location.hash.slice(1) === h) render(); else location.hash
 function render(){
   renderTabs();
   const r = route(), m = $('#main');
+  if (r.chk != null && $('#chkForm')){ const sc = $('#sentC'); if (sc) sc.innerHTML = sentCInner(); if (ovKind === 'calendar' || ovKind === 'directory') renderOv(); return; } // לא לאפס טופס בזמן מילוי
   const df = $('#docForm') || $('#quoteForm'); if (r.doc && df && df.dataset.t === r.doc){ const sq = $('#sentQ'); if (sq) sq.innerHTML = sentQInner(); if (ovKind === 'calendar' || ovKind === 'directory') renderOv(); return; } // לא לאפס טופס בזמן מילוי
   m.innerHTML = !S.loaded.projects ? '<div class="empty">טוען פרויקטים…</div>'
-    : r.id ? projectView(r.id) : r.done ? doneView() : r.docs ? docsView() : r.doc ? docFormView(r.doc) : r.insp ? inspView() : r.home ? homeView() : listView(r.tab);
+    : r.id ? projectView(r.id) : r.done ? doneView() : r.docs ? docsView() : r.doc ? docFormView(r.doc) : r.chk != null ? chkView(r.chk) : r.insp ? inspView() : r.home ? homeView() : listView(r.tab);
   lock(m);
   if (r.doc) initDocForm(r.doc);
   if (ovKind === 'calendar' || ovKind === 'directory') renderOv();
@@ -673,6 +686,7 @@ function inspView(){
   const fbtn = (k, label, n) => `<button type="button" class="folder ${fo===k?'on':''}" data-a="sitefolder" data-v="${k}">${label}<span class="c">${n}</span></button>`;
   return `<div class="ptop" style="align-items:flex-end"><div class="stage-h" style="flex:1;margin:0"><h1>אישורים ובדיקות${fo==='ninja' ? ' · 🥷 מתקני נינג׳ה' : ''}</h1></div>
     ${fo === 'ninja' ? `<button class="btn" data-a="ninjaxls" ${nNinja ? '' : 'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="#1d6f42" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 12l5 6M14 12l-5 6"/></svg> ייצוא לאקסל</button>` : ''}
+    <button class="btn edit-only" data-a="chkopen">📝 טופס בדיקת תקינות</button>
     <button class="btn primary edit-only" data-a="addsite">+ הוספת אתר</button></div>
   <div class="folders">${fbtn('all', '📁 כל האתרים', allSites.length)}${fbtn('ninja', '🥷 מתקני נינג׳ה', nNinja)}${fbtn('other', '📁 אתרים אחרים', allSites.length - nNinja)}</div>
   ${all.length ? `<div class="row" style="margin-bottom:12px;justify-content:space-between">
@@ -723,12 +737,13 @@ function xcBox(p){
       <input class="in" data-xc="${esc(c.id)}" data-xf="name" value="${esc(c.name||'')}" placeholder="שם">
       <input class="in" type="tel" data-xc="${esc(c.id)}" data-xf="phone" value="${esc(c.phone||'')}" placeholder="טלפון">
       <button class="icon edit-only" data-a="delxc" data-xcid="${esc(c.id)}" title="הסר איש קשר">${TRASH}</button>
-      <span></span><input class="in em" type="email" data-xc="${esc(c.id)}" data-xf="email" value="${esc(c.email||'')}" placeholder="אימייל"></div>`).join('')}
+      <span class="sp"></span><input class="in em" type="email" data-xc="${esc(c.id)}" data-xf="email" value="${esc(c.email||'')}" placeholder="אימייל"><input class="in idn" data-xc="${esc(c.id)}" data-xf="idNum" value="${esc(c.idNum||'')}" placeholder="ת.ז. / ח.פ." inputmode="numeric"></div>`).join('')}
     <form class="xcadd edit-only" data-f="xc">
       <input class="in" name="role" placeholder="תפקיד (חשמלאי, מודד…)" required>
       <input class="in" name="name" placeholder="שם">
       <input class="in" type="tel" name="phone" placeholder="טלפון">
       <input class="in em" type="email" name="email" placeholder="אימייל">
+      <input class="in" name="idNum" placeholder="ת.ז. / ח.פ." inputmode="numeric">
       <button class="btn sm" style="grid-column:1/-1;justify-self:start">+ הוסף איש קשר</button></form>`;
 }
 function docsBox(p, title){
@@ -742,7 +757,7 @@ function siteView(p){
   return `<button class="btn link" data-a="insptab">→ חזרה לאישורים ובדיקות</button>
   <div class="ptop">
     <div style="flex:1;min-width:220px"><h1>${esc(p.name || 'ללא שם')}</h1><div class="muted">${esc(p.location||'')}${p.facility ? ' · ' + esc(p.facility) : ''}</div></div>
-    <div class="row">${expChip(p.approvalExpiry)}<button class="btn link edit-only" style="color:var(--red)" data-a="delsite" data-id="${esc(p.id)}">מחק אתר</button></div>
+    <div class="row">${expChip(p.approvalExpiry)}<button class="btn accent edit-only" data-a="chkopen" data-id="${esc(p.id)}">📝 הפק טופס בדיקת תקינות</button><button class="btn link edit-only" style="color:var(--red)" data-a="delsite" data-id="${esc(p.id)}">מחק אתר</button></div>
   </div>
   <div class="box" style="border-top:3px solid var(--blue)"><h2>פרטי האתר</h2>
     <div class="sitegrid">
@@ -839,7 +854,7 @@ function projectView(id){
         <div class="sum"><span class="muted">שולם ${pct(p)}%</span><span>יתרה לתשלום: <b style="color:${c-paid>0?'var(--ink)':'var(--green)'}">${money(c-paid)}</b></span></div>` : ''}
       </div>
       <div class="box"><h2>אנשי קשר בפרויקט</h2>
-        <div>${ROLES.map(([k,l]) => `<div class="g3"><b>${l}</b>${inp(`contacts.${k}.name`, getPath(p,`contacts.${k}.name`), {ph:'שם'})}${inp(`contacts.${k}.phone`, getPath(p,`contacts.${k}.phone`), {type:'tel', ph:'טלפון'})}<span></span><span class="em">${inp(`contacts.${k}.email`, getPath(p,`contacts.${k}.email`), {type:'email', ph:'אימייל'})}</span></div>`).join('')}</div>
+        <div>${ROLES.map(([k,l]) => `<div class="g3"><b>${l}</b>${inp(`contacts.${k}.name`, getPath(p,`contacts.${k}.name`), {ph:'שם'})}${inp(`contacts.${k}.phone`, getPath(p,`contacts.${k}.phone`), {type:'tel', ph:'טלפון'})}<span class="sp"></span><span class="em">${inp(`contacts.${k}.email`, getPath(p,`contacts.${k}.email`), {type:'email', ph:'אימייל'})}</span><span class="idn">${inp(`contacts.${k}.idNum`, getPath(p,`contacts.${k}.idNum`), {ph:'ת.ז. / ח.פ.'})}</span></div>`).join('')}</div>
         ${xcBox(p)}
       </div>
     </div>
@@ -929,7 +944,7 @@ const phoneKey = ph => String(ph||'').replace(/\D/g, '').replace(/^972/, '0');
 function proContacts(){
   const out = [];
   S.projects.forEach(p => {
-    const add = (c, role, src) => { const name = (c.name||'').trim(), phone = (c.phone||'').trim(), email = (c.email||'').trim(); if (name || phone || email) out.push({name, phone, email, role, p, src}); };
+    const add = (c, role, src) => { const name = (c.name||'').trim(), phone = (c.phone||'').trim(), email = (c.email||'').trim(), idNum = (c.idNum||'').trim(); if (name || phone || email) out.push({name, phone, email, idNum, role, p, src}); };
     ROLES.forEach(([k, label]) => { if (k !== 'client') add(getPath(p, 'contacts.' + k) || {}, label, {pid:p.id, kind:'role', key:k}); });
     (p.extraContacts||[]).forEach(c => { if (!isClientRole(c.role)) add(c, (c.role||'').trim(), {pid:p.id, kind:'xc', key:c.id}); });
   });
@@ -943,9 +958,9 @@ function dirEntries(){
     let e = map.get(k);
     if (!e && c.name){ for (const x of map.values()) if (!phoneKey(x.phone) && normName(x.name) === normName(c.name)){ e = x; break; } }
     if (!e && c.email){ for (const x of map.values()) if (x.email && x.email.toLowerCase() === c.email.toLowerCase()){ e = x; break; } }
-    if (!e){ e = {name:c.name, phone:c.phone, email:c.email, projects:[], sources:[], roles:new Set(), manual:false}; map.set(k, e); }
+    if (!e){ e = {name:c.name, phone:c.phone, email:c.email, idNum:c.idNum, projects:[], sources:[], roles:new Set(), manual:false}; map.set(k, e); }
     e.sources.push(c.src);
-    if (!e.name && c.name) e.name = c.name; if (!e.phone && c.phone) e.phone = c.phone; if (!e.email && c.email) e.email = c.email;
+    if (!e.name && c.name) e.name = c.name; if (!e.phone && c.phone) e.phone = c.phone; if (!e.email && c.email) e.email = c.email; if (!e.idNum && c.idNum) e.idNum = c.idNum;
     if (c.role) e.roles.add(c.role);
     if (!e.projects.some(x => x.id === c.p.id)) e.projects.push(c.p);
   });
@@ -958,13 +973,13 @@ function dirList(){
   const q = normName(UI.dirQ), f = UI.dirF || 'all';
   const rank = c => { const n = normName(c.name); return !q ? 0 : n.startsWith(q) || n.split(' ').some(w => w.startsWith(q)) ? 0 : n.includes(q) ? 1 : 2; };
   const list = dirEntries().filter(c => (f === 'all' || (f === 'pro' ? c.projects.length : c.manual))
-    && (!q || [c.name, c.phone, c.email, [...c.roles].join(' '), c.projects.map(p => p.name).join(' ')].some(v => normName(v).includes(q))))
+    && (!q || [c.name, c.phone, c.email, c.idNum, [...c.roles].join(' '), c.projects.map(p => p.name).join(' ')].some(v => normName(v).includes(q))))
     .sort((a,b) => rank(a) - rank(b) || (UI.dirSort === 'prof' ? ((!a.prof) - (!b.prof)) || a.prof.localeCompare(b.prof, 'he') : 0) || String(a.name||'').localeCompare(String(b.name||''), 'he'));
   let lastProf = null;
   return list.map(c => `${UI.dirSort === 'prof' && !q && c.prof !== lastProf ? `<div class="profh">${esc((lastProf = c.prof) || 'ללא מקצוע')}</div>` : ''}<div class="person"><span class="av">${esc(String(c.name||'?').trim()[0]||'?')}</span>
     <div class="info"><b>${esc(c.name || '—')}</b> ${[...c.roles].map(r => `<span class="chip">${esc(r)}</span>`).join(' ')}
       ${c.projects.length ? `<div class="row" style="margin-top:4px;gap:4px"><span class="synced">🔗 מסונכרן מפרויקטים</span>${c.projects.map(p => `<button class="btn link sm" style="padding:0 4px" data-a="openx" data-id="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>` : ''}
-      ${c.email ? `<div class="muted sm" style="direction:ltr;text-align:right">${esc(c.email)}</div>` : ''}</div>
+      ${c.email ? `<div class="muted sm" style="direction:ltr;text-align:right">${esc(c.email)}</div>` : ''}${c.idNum ? `<div class="muted sm">ת.ז./ח.פ.: ${esc(c.idNum)}</div>` : ''}</div>
     ${c.phone ? `<span class="phone">${esc(c.phone)}</span>` : ''}
     <button class="icon edit-only ed" data-a="editdir" data-k="${c.key}" title="עריכה">${PENCIL}</button>
     ${c.manual ? `<button class="icon edit-only" data-a="deldir" data-id="${esc(c.id)}" title="מחק">${TRASH}</button>` : '<span style="width:32px"></span>'}</div>`).join('')
@@ -989,7 +1004,8 @@ function dirView(){
     <details class="box edit-only" style="margin-bottom:12px" ${UI.dirAddOpen?'open':''} id="dirAdd"><summary style="cursor:pointer;font-weight:700">+ הוספת איש קשר</summary>
     <form data-f="dir" style="margin-top:12px">
       <div class="g2"><input class="in" name="name" placeholder="שם מלא" required><input class="in" name="role" placeholder="תפקיד (מהנדס, ספק, עירייה…)">
-      <input class="in" type="tel" name="phone" placeholder="טלפון"><input class="in" type="email" name="email" placeholder="אימייל (לא חובה)" style="direction:ltr;text-align:right"></div>
+      <input class="in" type="tel" name="phone" placeholder="טלפון"><input class="in" type="email" name="email" placeholder="אימייל (לא חובה)" style="direction:ltr;text-align:right">
+      <input class="in" name="idNum" placeholder="ת.ז. / ח.פ. (לא חובה)" inputmode="numeric"></div>
       <button class="btn primary" style="margin-top:10px">הוסף</button></form></details>
     <div class="box" style="margin:0"><div class="row" style="margin-bottom:8px;gap:8px">
       <div class="seg">${[['all','הכל'],['pro','אנשי מקצוע מפרויקטים'],['manual','נוספו ידנית']].map(([k,l]) => `<button type="button" class="${(UI.dirF||'all')===k?'on':''}" data-a="dirf" data-v="${k}">${l}</button>`).join('')}</div>
@@ -1600,7 +1616,7 @@ async function exportNinjaXlsx(){
     const head = ['שם האתר','כתובת','סוג מתקן / ציוד','בדיקה אחרונה','תוקף האישור','סטטוס האישור','ימים עד פקיעת האישור','בדיקה הבאה','סטטוס הבדיקה','אנשי קשר','דוחות פיקוח','הערות'];
     const rows = sites.map(p => [p.name||'', p.location||'', p.facility||'', D(p.lastInspection), D(p.approvalExpiry), apStatus(p),
       p.approvalExpiry ? daysTo(p.approvalExpiry) : '', D(nextInsp(p)), inStatus(p),
-      (p.extraContacts||[]).map(c => [c.role, c.name, c.phone, c.email].filter(Boolean).join(' ')).join(' | '), (p.docs||[]).length, p.description||'']);
+      (p.extraContacts||[]).map(c => [c.role, c.name, c.phone, c.email, c.idNum].filter(Boolean).join(' ')).join(' | '), (p.docs||[]).length, p.description||'']);
     const ws = XLSX.utils.aoa_to_sheet([head].concat(rows), {cellDates:true, dateNF:'dd/mm/yyyy'});
     ws['!cols'] = [26,24,22,13,13,17,12,13,17,44,10,30].map(w => ({wch:w}));
     ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0, c:0}, e:{r:rows.length, c:head.length - 1}})};
@@ -1740,8 +1756,9 @@ const A = {
       ${c.manual ? `<div><label class="f">מקצוע / תפקיד</label><input class="in" name="role" value="${esc([...c.roles][0] || '')}"></div>` : `<div><label class="f">מקצוע / תפקיד</label><div class="muted sm">${esc([...c.roles].join(', '))} — נקבע בדף הפרויקט</div></div>`}
       <div class="g2"><div><label class="f">טלפון</label><input class="in" type="tel" name="phone" value="${esc(c.phone||'')}"></div>
         <div><label class="f">אימייל</label><input class="in em" type="email" name="email" value="${esc(c.email||'')}"></div></div>
+      <div><label class="f">ת.ז. / ח.פ.</label><input class="in" name="idNum" inputmode="numeric" value="${esc(c.idNum||'')}"></div>
       ${n ? `<div class="hint" style="margin:0">השינוי יעודכן גם ב-${n === 1 ? 'פרויקט אחד' : n + ' מקומות בפרויקטים'}: ${esc(c.projects.map(p => p.name).join(', '))}</div>` : ''}</div>`,
-      onOk: fd => saveDirEdit(c, {name:fd.name.trim(), phone:fd.phone.trim(), email:fd.email.trim()}, fd.role)});
+      onOk: fd => saveDirEdit(c, {name:fd.name.trim(), phone:fd.phone.trim(), email:fd.email.trim(), idNum:(fd.idNum||'').trim()}, fd.role)});
   },
   dirf: el => { UI.dirF = el.dataset.v; renderOv(); },
   sortby: el => { UI.sort = el.dataset.v; render(); },
@@ -1853,13 +1870,13 @@ document.addEventListener('submit', e => {
   if (f.dataset.f === 'task' && p){ const title = fd.title.trim(); if (!title) return;
     upd(p, {subtasks:(p.subtasks||[]).concat({id:rid(), title, deadline:fd.deadline||'', done:false})});
     setTimeout(() => { const i = document.querySelector('[data-f=task] [name=title]'); if (i) i.focus(); }, 30); }
-  if (f.dataset.f === 'xc' && p){ const c = {id:rid(), role:fd.role.trim(), name:fd.name.trim(), phone:fd.phone.trim(), email:(fd.email||'').trim()}; if (!c.role) return;
+  if (f.dataset.f === 'xc' && p){ const c = {id:rid(), role:fd.role.trim(), name:fd.name.trim(), phone:fd.phone.trim(), email:(fd.email||'').trim(), idNum:(fd.idNum||'').trim()}; if (!c.role) return;
     upd(p, {extraContacts:(p.extraContacts||[]).concat(c)}); toast('איש הקשר נוסף'); }
   if (f.dataset.f === 'report' && p){ const text = (fd.text||'').trim(); if (!text) return;
     const by = fbAuth && fbAuth.currentUser && fbAuth.currentUser.email ? fbAuth.currentUser.email.split('@')[0] : '';
     upd(p, {reports:(p.reports||[]).concat({id:rid(), date:fd.date || today(), text, by, at:Date.now()})}); toast('דוח הסטטוס נשמר'); }
   if (f.dataset.f === 'event'){ Store.set('events', Store.newId('events'), {title:fd.title.trim(), date:UI.cal.sel, time:fd.time||'', projectId:fd.projectId||'', createdAt:Date.now()}); toast('הפגישה נוספה ליומן'); }
-  if (f.dataset.f === 'dir'){ UI.dirAddOpen = false; Store.set('directory', Store.newId('directory'), {name:fd.name.trim(), role:fd.role.trim(), phone:fd.phone.trim(), email:fd.email.trim(), createdAt:Date.now()}); f.reset(); toast('איש הקשר נוסף'); }
+  if (f.dataset.f === 'dir'){ UI.dirAddOpen = false; Store.set('directory', Store.newId('directory'), {name:fd.name.trim(), role:fd.role.trim(), phone:fd.phone.trim(), email:fd.email.trim(), idNum:(fd.idNum||'').trim(), createdAt:Date.now()}); f.reset(); toast('איש הקשר נוסף'); }
 });
 document.addEventListener('input', e => {
   const qp = e.target.dataset && e.target.dataset.q;
@@ -1868,7 +1885,7 @@ document.addEventListener('input', e => {
 function qPrev(el){ const pv = el.nextElementSibling; if (pv && pv.classList.contains('qprev')){ pv.hidden = !hasFmt(el.value); pv.innerHTML = fmtHtml(el.value); } }
 // מודגש / נטוי: עוטף את הטקסט המסומן בסימנים
 let qLastField = null;
-document.addEventListener('focusin', e => { const t = e.target; if (t.dataset && t.dataset.q && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !t.type.match(/date|number/) && t.dataset.q !== 'total'))) qLastField = t; });
+document.addEventListener('focusin', e => { const t = e.target; if (t.dataset && (t.dataset.q || (t.dataset.c && t.dataset.c !== 'siteId')) && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !t.type.match(/date|number/) && t.dataset.q !== 'total'))) qLastField = t; });
 function qApplyFmt(el, mk){
   if (!el || !document.body.contains(el)){ toast('קודם לחץ בתוך סעיף וסמן את המילים'); return; }
   const v = el.value, a = el.selectionStart, b = el.selectionEnd;
@@ -1885,7 +1902,7 @@ function qApplyFmt(el, mk){
 }
 document.addEventListener('mousedown', e => { const b = e.target.closest('[data-fmt]'); if (b){ e.preventDefault(); qApplyFmt(qLastField, b.dataset.fmt); } });
 document.addEventListener('keydown', e => {
-  if (!(e.ctrlKey || e.metaKey) || !e.target.dataset || !e.target.dataset.q || !UI.q) return;
+  if (!(e.ctrlKey || e.metaKey) || !e.target.dataset || !((e.target.dataset.q && UI.q) || (e.target.dataset.c && UI.c))) return;
   const k = e.code === 'KeyB' ? '**' : e.code === 'KeyI' ? '__' : null;
   if (k){ e.preventDefault(); qApplyFmt(e.target, k); }
 });
@@ -1898,6 +1915,347 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('input', e => { if (e.target.id === 'dirQ'){ UI.dirQ = e.target.value; $('#dirList').innerHTML = dirList(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && ovKind) closeOv(); });
+/* ===== טופס בדיקת תקינות / אישור יציבות קונסטרוקציה ===== */
+const CDRAFT = 'azc-chk-draft';
+const C_STYLES = [['bullet', '• תבליטים'], ['num', '1. ממוספר'], ['para', 'פסקה']];
+const cIt = (t, sub) => ({t, sub: !!sub});
+const C_DEF = {
+  title: 'אישור יציבות קונסטרוקציה:',
+  facility: "מתקן נינג'ה",
+  engineer: 'אברהם זמיר',
+  license: '21509150',
+  sections: [
+    {title:'תיאור המתקן', style:'para', intro:'', items:[cIt("המתקן הנבדק הינו מערכת תלייה מסוג נינג'ה המותקנת בתקרת {מקום}. המתקן מיועד לפעילות ספורטיבית של ילדים ומבוגרים תחת עומס מרבי של 100 ק\"ג.")]},
+    {title:'מאפייני המתקן', style:'bullet', intro:'', items:[cIt('קונסטרוקציית טראס מאלומיניום בפרופילים 30×30 מ"מ'), cIt("מידות כלליות: 7.6 מ' × 5.7 מ'"), cIt("מרחק בין עמודי תמיכה בציר הארוך: 2.5 מ'"), cIt("מרחק בין עמודי תמיכה בציר הקצר: 1.8 מ'."), cIt('מתקן צינורות נינג\'ה.'), cIt('קמפוס בורד + קיר טיפוס.'), cIt('חיבור לתקרה באמצעות עמודי תמיכה אנכיים.')]},
+    {kind:'photos', photos:[]},
+    {title:'בסיס הבדיקה', style:'bullet', intro:'הבדיקה בוצעה על פי התקנים הישראליים הרלוונטיים:', items:[cIt('ת"י 1139 - פיגומים'), cIt('ת"י 1142 - מעקים ומסעדים'), cIt('ת"י 412 - עומסים במבנים: עומסים אופייניים'), cIt('ת"י 1225 - חישוב מבנים: עמידות מבנים ברעידות אדמה.')]},
+    {title:'ממצאי הבדיקה', style:'num', intro:'', items:[
+      cIt('**מבנה התקרה:**'), cIt('תקרת הבטון נמצאה יציבה ותקינה לנשיאת העומסים הצפויים מהמתקן.', 1), cIt('נקודות העיגון לתקרה נבדקו ונמצאו מקובעות כנדרש.', 1),
+      cIt('**עמודי תמיכה:**'), cIt('העמודים מחוברים לתקרה באמצעות פלטות עיגון תקניות.', 1), cIt('כל העמודים נמצאו מפולסים ויציבים.', 1), cIt('אין סימני קורוזיה או עיוותים במבנה העמודים.', 1),
+      cIt('**מבנה הטראס:**'), cIt('פרופילי האלומיניום 30×30 מ"מ תואמים את הדרישות לנשיאת העומס המתוכנן.', 1), cIt('חיבורי הטראס לעמודים באמצעות מחברים ייעודיים נמצאו תקינים.', 1), cIt('אין עיוותים או סדקים בפרופילי האלומיניום.', 1),
+      cIt('**אבזרי תלייה:**'), cIt('אבזרי התלייה מקובעים לטראס באמצעות מחברים תקניים.', 1), cIt('נבדקה יכולת נשיאת העומס של כל אבזר תלייה בודד (מינימום פי 1.5 מהעומס המקסימלי המותר).', 1)]},
+    {title:'חישובים הנדסיים', style:'bullet', intro:'בוצעו חישובי חוזק ויציבות למערכת בהתחשב בעומסים הבאים:', items:[cIt('עומס שימושי מקסימלי: 100 ק"ג'), cIt("מקדם דינמי: 1.5 (לפעילות נינג'ה)"), cIt('עומס תכן כולל: 150 ק"ג'), cIt('עומס רוח: לא רלוונטי (התקנה פנימית)'), cIt('עומס אופקי: 20% מהעומס האנכי')]},
+    {title:'תוצאות החישוב', style:'bullet', intro:'', items:[cIt('כל רכיבי המערכת עומדים בעומסים הנדרשים עם מקדם בטיחות של לפחות 2.0.'), cIt('מערכת העיגון לתקרה תוכננה לשאת פי 3 מהעומס המרבי המותר.'), cIt('הטראסים מאלומיניום מתוכננים לשאת עומס מרבי של 300 ק"ג, פי 3 מהעומס המותר למשתמש יחיד.')]},
+    {title:'מסקנות', style:'para', intro:'', items:[cIt('על סמך הבדיקה שבוצעה והחישובים ההנדסיים, נמצא כי {מתקן} ב{מקום} יציב מבחינה קונסטרוקטיבית ובטוח לשימוש בהתאם להגבלות העומס המצוינות (עד 100 ק"ג למשתמש).')]},
+    {title:'הוראות ומגבלות שימוש', style:'num', intro:'', items:[cIt('אין לעלות על עומס של 100 ק"ג למשתמש בודד על המתקן.'), cIt('מקסימום משתמשים במקביל: 3 ילדים או 2 מבוגרים.'), cIt('יש להקפיד על פיקוח מדריך מוסמך בעת השימוש במתקן.'), cIt('אין לבצע שינויים במבנה המתקן ללא אישור מהנדס קונסטרוקציה.')]},
+    {title:'דרישות תחזוקה', style:'num', intro:'', items:[cIt('בדיקה חזותית חודשית של כל רכיבי המתקן, כולל חיבורים ואבזרי תלייה.'), cIt('בדיקה יסודית חצי-שנתית על ידי איש תחזוקה מיומן:'), cIt('בדיקת הידוק של כל הברגים והחיבורים', 1), cIt('בדיקת שלמות פרופילי האלומיניום', 1), cIt('בדיקת מצב העיגונים לתקרה', 1)]},
+    {title:'תוקף האישור', style:'para', intro:'', items:[cIt('אישור זה תקף לשנה אחת מיום הבדיקה (עד לתאריך {תוקף}).')]},
+    {title:'', style:'para', intro:'', items:[cIt('**הערה חשובה:** במקרה של שינוי במבנה המתקן, תזוזה חריגה, פגיעה מכנית, או כל אירוע חריג אחר, יש לדווח מיידית למהנדס קונסטרוקציה ולערוך בדיקה חוזרת.')]}
+  ],
+  declare: 'אני מאשר בזאת כי בדקתי את המתקן המתואר לעיל ומצאתי אותו יציב מבחינה קונסטרוקטיבית ובטוח לשימוש בהתאם למגבלות המצוינות.'
+};
+function newChk(site){
+  const d = today();
+  const c = Object.assign(JSON.parse(JSON.stringify(C_DEF)), {siteId:'', place:'', date:d, validUntil:addMonths(d, 12), validManual:false});
+  if (site) chkFromSite(c, site);
+  return c;
+}
+function chkFromSite(c, p){
+  c.siteId = p.id;
+  c.place = [p.name, p.location].map(s => (s||'').trim()).filter(Boolean).filter((s, i, a) => !(i && a[0].includes(s))).join(' - ');
+  if ((p.facility||'').trim()) c.facility = p.facility.trim();
+}
+function saveCDraft(){
+  try { localStorage.setItem(CDRAFT, JSON.stringify(UI.c)); }
+  catch(e){ // תמונות גדולות מדי לאחסון המקומי — שומרים בלי התמונות
+    try { const x = JSON.parse(JSON.stringify(UI.c)); x.sections.forEach(s => { if (s.photos) s.photos = s.photos.filter(ph => ph.fid).map(ph => ({fid:ph.fid})); }); localStorage.setItem(CDRAFT, JSON.stringify(x)); } catch(e2){}
+    if (!UI.cWarned){ UI.cWarned = true; toast('התמונות לא נשמרות בטיוטה במחשב (גדולות מדי) — הן יישמרו כשתפיק את הטופס'); }
+  }
+}
+function loadCDraft(){ try { return JSON.parse(localStorage.getItem(CDRAFT) || 'null'); } catch(e){ return null; } }
+const cTok = (c, s) => String(s || '')
+  .replace(/\{מקום\}/g, (c.place || '').trim() || 'המקום')
+  .replace(/\{מתקן\}/g, (c.facility || '').trim() || 'המתקן')
+  .replace(/\{תוקף\}/g, fmtD(c.validUntil, {day:'2-digit', month:'2-digit', year:'numeric'}))
+  .replace(/\{תאריך\}/g, fmtD(c.date, {day:'2-digit', month:'2-digit', year:'numeric'}));
+function setCPath(path, v){ const k = path.split('.'); let o = UI.c; for (let i = 0; i < k.length - 1; i++) o = o[isNaN(k[i]) ? k[i] : +k[i]]; const l = k[k.length-1]; o[isNaN(l) ? l : +l] = v; }
+function getCList(path){ return path.split('.').reduce((o, k) => o[isNaN(k) ? k : +k], UI.c); }
+
+function chkView(siteId){
+  if (siteId){ const p = S.projects.find(x => x.id === siteId); if (p && (!UI.c || UI.c.siteId !== siteId)){ UI.c = newChk(p); saveCDraft(); } }
+  if (!UI.c) UI.c = loadCDraft() || newChk();
+  return `<div class="qlayout"><div style="min-width:0">${chkMain()}</div>
+    <aside class="sentq"><h2 style="font-size:16px;margin-bottom:8px">🗂 טפסים שהופקו <span class="muted sm" id="sentCn">${S.checks.length}</span></h2>
+      <input class="in" id="sentCq" placeholder="חיפוש לפי מקום…" value="${esc(UI.sentC||'')}" style="margin-bottom:8px;padding:7px 10px;font-size:14px">
+      <div id="sentC">${sentCInner()}</div></aside></div>`;
+}
+function sentCInner(){
+  const q = normName(UI.sentC), list = S.checks.filter(x => !q || normName(x.place).includes(q) || normName(x.facility).includes(q));
+  const n = document.getElementById('sentCn'); if (n) n.textContent = S.checks.length;
+  if (!list.length) return `<div class="muted sm" style="padding:10px 0">${S.checks.length ? 'לא נמצאו טפסים.' : 'כל טופס שתפיק יופיע כאן אוטומטית.'}</div>`;
+  return list.map(x => { const site = x.siteId && S.projects.find(p => p.id === x.siteId); return `<div class="sq">
+    <b>${esc(x.place || '—')}</b><div class="muted sm">${esc(x.facility||'')} · ${fmtD(x.date)}</div>
+    <div style="margin-top:4px">${expChip(x.validUntil)}</div>
+    <div class="row" style="gap:4px;margin-top:6px"><button class="btn sm" data-a="cdl" data-id="${esc(x.id)}">⬇ PDF</button><button class="btn sm edit-only" data-a="cdup" data-id="${esc(x.id)}" title="פתח עותק לעריכה (לבדיקה הבאה)">שכפל</button>
+      ${site ? `<button class="btn sm accent" data-a="openx" data-id="${esc(site.id)}" title="פתח את האתר">📍 לאתר</button>` : ''}
+      <span style="flex:1"></span><button class="icon edit-only" data-a="cdelrec" data-id="${esc(x.id)}" title="מחק">${TRASH}</button></div></div>`; }).join('');
+}
+function chkMain(){
+  const c = UI.c, sites = activeInsp().slice().sort((a,b) => String(a.name).localeCompare(String(b.name), 'he'));
+  const ta = (path, v, rows=2, ph='') => `<div class="qtw"><textarea class="in" rows="${rows}" data-c="${path}" placeholder="${esc(ph)}">${esc(v)}</textarea><div class="qprev" ${hasFmt(v) ? '' : 'hidden'}>${fmtHtml(v)}</div></div>`;
+  const inpc = (path, v, o={}) => `<input class="in" type="${o.type||'text'}" data-c="${path}" value="${esc(v ?? '')}" placeholder="${esc(o.ph||'')}" ${o.style ? `style="${o.style}"` : ''}>`;
+  const mv = (l, i, n, h) => n > 1 ? `<span class="qmv"><button type="button" data-a="cmove" data-l="${l}" data-i="${i}" data-d="-1" ${i===0?'disabled':''} title="${h ? 'הזז ימינה' : 'הזז למעלה'}">${h ? '→' : '▲'}</button><button type="button" data-a="cmove" data-l="${l}" data-i="${i}" data-d="1" ${i===n-1?'disabled':''} title="${h ? 'הזז שמאלה' : 'הזז למטה'}">${h ? '←' : '▼'}</button></span>` : '';
+  const secHtml = (s, si) => {
+    const n = c.sections.length;
+    const ctl = `${mv('sections', si, n)}<button type="button" class="icon" data-a="cdel" data-l="sections" data-i="${si}" title="מחק נושא">${TRASH}</button>`;
+    if (s.kind === 'photos') return `<div class="fs csec"><h2 class="row"><span style="flex:1">📷 תמונות</span>${ctl}</h2>
+      <div class="cphotos">${s.photos.map((ph, pi) => `<div class="cph">${ph.src ? `<img src="${ph.src}" alt="">` : `<span class="muted sm">תמונה שמורה</span>`}<button type="button" class="icon" data-a="cphdel" data-s="${si}" data-i="${pi}" title="הסר תמונה">${TRASH}</button>${mv(`sections.${si}.photos`, pi, s.photos.length, 1)}</div>`).join('')}
+        <label class="cph cphadd"><input type="file" accept="image/*" multiple data-cphotos="${si}" hidden><span>+ הוסף תמונות</span></label></div>
+      <div class="muted sm">תמונה אחת מוצגת גדולה; שתיים ומעלה — זו לצד זו.</div></div>`;
+    let num = 0;
+    return `<div class="fs csec"><div class="row" style="gap:8px;margin-bottom:8px">${inpc(`sections.${si}.title`, s.title, {ph:'כותרת הנושא (אפשר להשאיר ריק)', style:'flex:1;font-weight:700'})}
+        <div class="seg">${C_STYLES.map(([k, l]) => `<button type="button" class="${s.style===k?'on':''}" data-a="cstyle" data-s="${si}" data-v="${k}">${l}</button>`).join('')}</div>${ctl}</div>
+      <div class="qitem"><span class="qn"></span>${ta(`sections.${si}.intro`, s.intro || '', 1, 'משפט פתיחה (לא חובה)')}<span style="width:32px"></span></div>
+      ${s.items.map((x, i) => { const mark = x.sub ? 'o' : s.style === 'num' ? (++num) + '.' : s.style === 'bullet' ? '•' : '';
+        return `<div class="qitem ${x.sub ? 'csub' : ''}"><span class="qn">${mark}</span>${ta(`sections.${si}.items.${i}.t`, x.t, 2)}
+          <button type="button" class="icon" data-a="csub" data-s="${si}" data-i="${i}" title="${x.sub ? 'החזר לרמה ראשית' : 'הפוך לתת-סעיף'}">${x.sub ? '↰' : '↳'}</button>
+          ${mv(`sections.${si}.items`, i, s.items.length)}<button type="button" class="icon" data-a="cdel" data-l="sections.${si}.items" data-i="${i}" title="מחק שורה">${TRASH}</button></div>`; }).join('')}
+      <button type="button" class="btn sm" data-a="cadd" data-l="sections.${si}.items">+ הוסף שורה</button></div>`;
+  };
+  return `<button class="btn link" data-a="insptab">→ חזרה לאישורים ובדיקות</button>
+  <div class="ptop"><div style="flex:1"><h1>טופס בדיקת תקינות</h1><div class="muted sm">הטיוטה נשמרת אוטומטית במחשב הזה.</div></div>
+    <button class="btn sm" data-a="creset">טופס חדש</button></div>
+  <div class="qfmt"><span class="muted sm">עיצוב טקסט — סמן מילים ולחץ:</span>
+    <button type="button" class="btn sm" data-fmt="**" title="מודגש (Ctrl+B)"><b>B</b> מודגש</button>
+    <button type="button" class="btn sm" data-fmt="__" title="נטוי (Ctrl+I)"><i>I</i> נטוי</button></div>
+  <form class="docform" id="chkForm" onsubmit="return false">
+    <div class="fs"><h2>פרטי הבדיקה</h2>
+      <div class="g2">
+        <div style="grid-column:1/-1"><label class="f">אתר</label><select class="in" data-c="siteId"><option value="">— ללא שיוך לאתר —</option>${sites.map(p => `<option value="${esc(p.id)}" ${c.siteId===p.id?'selected':''}>${esc(p.name)}${p.location ? ' · ' + esc(p.location) : ''}</option>`).join('')}</select>
+          <div class="muted sm" style="margin-top:4px">בחירת אתר ממלאת את שם המקום, ובסיום הטופס נשמר בדוחות של האתר.</div></div>
+        <div><label class="f">סוג המתקן</label>${inpc('facility', c.facility, {ph:"מתקן נינג'ה"})}</div>
+        <div><label class="f">שם המקום</label>${inpc('place', c.place, {ph:'לדוגמה: מרכז קהילתי נירים - באר שבע'})}</div>
+        <div><label class="f">תאריך הבדיקה</label>${inpc('date', c.date, {type:'date'})}</div>
+        <div><label class="f">האישור תקף עד</label>${inpc('validUntil', c.validUntil, {type:'date'})}<div class="muted sm" style="margin-top:4px">${c.validManual ? 'נקבע ידנית' : 'אוטומטי — שנה מיום הבדיקה'}</div></div>
+        <div style="grid-column:1/-1"><label class="f">כותרת</label>${inpc('title', c.title, {style:'font-weight:700'})}</div>
+        <div><label class="f">מהנדס בודק</label>${inpc('engineer', c.engineer)}</div>
+        <div><label class="f">מס' רישיון</label>${inpc('license', c.license)}</div>
+      </div>
+      <div class="hint" style="margin:10px 0 0">בטקסט אפשר לכתוב <b>{מקום}</b>, <b>{מתקן}</b>, <b>{תוקף}</b> או <b>{תאריך}</b> — והם יוחלפו אוטומטית בפרטים שלמעלה.</div></div>
+    ${c.sections.map(secHtml).join('')}
+    <div class="row" style="gap:8px;margin:4px 0 16px"><button type="button" class="btn" data-a="caddsec">+ הוסף נושא</button><button type="button" class="btn" data-a="caddphotos">📷 הוסף בלוק תמונות</button></div>
+    <div class="fs"><h2>הצהרה וחתימה</h2>${ta('declare', c.declare, 2)}<div class="muted sm" style="margin-top:6px">מתחת להצהרה תופיע החתימה והחותמת.</div></div>
+    <div class="row" style="gap:14px;margin-top:6px"><button type="button" class="btn primary" id="cGo" data-a="cgo">⬇ הפק PDF</button>
+      ${c.siteId ? `<label class="row" style="gap:6px;font-size:14px"><input type="checkbox" id="cSave" checked> שמור בדוחות האתר ועדכן את תאריך הבדיקה והתוקף</label>` : ''}</div>
+  </form>`;
+}
+function rerenderChk(){ const y = window.scrollY; $('#main').innerHTML = chkView(); lock($('#main')); window.scrollTo(0, y); }
+
+// תמונה → JPEG מוקטן (עד 1600 פיקסלים)
+function shrinkImage(file){
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => { const img = new Image(); img.onload = () => {
+      const m = 1600, s = Math.min(1, m / Math.max(img.width, img.height));
+      const cv = document.createElement('canvas'); cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+      res({src: cv.toDataURL('image/jpeg', 0.82), w: cv.width, h: cv.height});
+    }; img.onerror = rej; img.src = fr.result; };
+    fr.onerror = rej; fr.readAsDataURL(file);
+  });
+}
+const dataUrlBytes = u => b64bytes(u.split(',')[1]);
+async function photoBytes(ph){
+  if (ph.src) return dataUrlBytes(ph.src);
+  if (ph.fid && S.mode === 'cloud'){ const b = await loadPdf({fid: ph.fid}); return new Uint8Array(await b.arrayBuffer()); }
+  return null;
+}
+
+async function buildChkPdf(c){
+  const {PDFLib, fontkit} = await getPdfLib();
+  const doc = await PDFLib.PDFDocument.create(); doc.registerFontkit(fontkit);
+  const FR = await doc.embedFont(b64bytes(DAVID_R), {subset:true}), FB = await doc.embedFont(b64bytes(DAVID_B), {subset:true}), FH = await doc.embedFont(b64bytes(HEEBO_TTF), {subset:true});
+  const sigImg = await doc.embedPng(b64bytes(SIG_PNG));
+  const logo = await doc.embedJpg(b64bytes(LOGO_JPG)), icPhone = await doc.embedPng(b64bytes(ICON_PHONE)), icMail = await doc.embedPng(b64bytes(ICON_MAIL));
+  const black = PDFLib.rgb(0,0,0), gray = PDFLib.rgb(0.55,0.55,0.55);
+  const has = (f, ch) => { try { return f.embedder.font.hasGlyphForCodePoint(ch.codePointAt(0)); } catch(e){ return true; } };
+  const fontOf = x => { if (x.c === '•') return FH; const f = x.b ? FB : FR; return has(f, x.c) ? f : FH; };
+  const cw = (x, sz) => fontOf(x).widthOfTextAtSize(x.c, sz);
+  const W = 595.28, H = 841.89, R = 515, L = 75, TOP = 78, BOTTOM = 700;
+  let page, y;
+  function drawLine(items, xRight, yTop, sz, opt={}){
+    const vis = bidiItems(items), tw = vis.reduce((a, x) => a + cw(x, sz), 0);
+    let x = opt.center ? (opt.center - tw/2) : opt.left != null ? opt.left : xRight - tw;
+    const base = H - yTop; let ul = null;
+    vis.forEach((v, i) => {
+      const w = cw(v, sz);
+      if (v.c !== ' ') page.drawText(v.c, v.i ? {x, y: base, size: sz, font: fontOf(v), color: black, ySkew: PDFLib.degrees(12)} : {x, y: base, size: sz, font: fontOf(v), color: black});
+      if (v.u && ul === null) ul = x;
+      if (v.u && !(vis[i+1] && vis[i+1].u)){ page.drawLine({start:{x: ul, y: base - 2}, end:{x: x + w, y: base - 2}, thickness: 0.7, color: black}); ul = null; }
+      x += w;
+    });
+    return tw;
+  }
+  function wrap(items, maxW, sz){
+    const words = []; let cur = [];
+    items.forEach(x => { cur.push(x); if (x.c === ' '){ words.push(cur); cur = []; } }); if (cur.length) words.push(cur);
+    const lines = []; let line = [], lw = 0; const width = a => a.reduce((s, x) => s + cw(x, sz), 0);
+    words.forEach(w => { const ww = width(w); if (line.length && lw + ww > maxW){ lines.push(line); line = []; lw = 0; } line = line.concat(w); lw += ww; });
+    if (line.length) lines.push(line);
+    return lines.map(l => { while (l.length && l[l.length-1].c === ' ') l = l.slice(0, -1); return l; });
+  }
+  const dateTxt = fmtD(c.date || today(), {day:'2-digit', month:'2-digit', year:'numeric'}).replace(/\./g, '/');
+  function decorate(p){
+    page = p;
+    p.drawRectangle({x:24, y:24, width:W-48, height:H-48, borderWidth:1.6, borderColor:black});
+    p.drawRectangle({x:27, y:27, width:W-54, height:H-54, borderWidth:0.5, borderColor:black});
+    drawLine(richItems(dateTxt), 0, 52, 11, {left: 60});
+    Q_FIXED.sign.forEach((s, i) => drawLine(richItems(s), 245, 727 + i * 21, 12));
+    p.drawImage(logo, {x: 478, y: H - 806, width: 80, height: 80 * logo.height / logo.width});
+    p.drawImage(icPhone, {x: 456, y: H - 802, width: 11, height: 11});
+    drawLine(richItems(Q_FIXED.phone), 450, 800, 11);
+    drawLine(richItems('|'), 377, 800, 11);
+    p.drawImage(icMail, {x: 356, y: H - 802, width: 11, height: 11});
+    drawLine(richItems(Q_FIXED.email), 350, 800, 11);
+  }
+  function newPage(){ decorate(doc.addPage([W, H])); y = TOP; }
+  function need(h){ if (y + h > BOTTOM) newPage(); }
+  const SZ = 12, LH = 16.5;
+  function para(text, {mark='', markX=R, textX=R, gap=2, base={}, markSz} = {}){
+    const lines = wrap(richItems(cTok(c, text), base), textX - L, SZ);
+    lines.forEach((ln, i) => { need(LH); if (i === 0 && mark) drawLine(richItems(mark), markX, y + SZ, markSz || (mark === '•' ? SZ + 3 : SZ)); drawLine(ln, textX, y + SZ, SZ); y += LH; });
+    y += gap;
+  }
+  function heading(t){ need(LH * 3); y += 12; drawLine(richItems(cTok(c, t).replace(/:?\s*$/, ':'), {b:true, u:true}), R, y + SZ, SZ); y += LH + 2; }
+
+  newPage();
+  // כותרת
+  y += 18;
+  wrap(richItems(cTok(c, c.title || C_DEF.title), {b:true, u:true}), R - L, 17).forEach(ln => { drawLine(ln, 0, y + 17, 17, {center: W/2}); y += 24; });
+  y += 14;
+  const head = [(c.facility||'').trim(), (c.place||'').trim()].filter(Boolean).join(' – ');
+  if (head) wrap(richItems(head + ':', {b:true, u:true}), R - L, 12.5).forEach(ln => { drawLine(ln, R, y + 12.5, 12.5); y += LH; });
+  if ((c.engineer||'').trim()){ drawLine(richItems('**מהנדס בודק:** ' + c.engineer.trim().replace(/\.?$/, '.')), R, y + SZ, SZ); y += LH; }
+  if ((c.license||'').trim()){ drawLine(richItems("**מס' רישיון:** " + c.license.trim().replace(/\.?$/, '.')), R, y + SZ, SZ); y += LH; }
+  y += 6;
+
+  for (const s of c.sections){
+    if (s.kind === 'photos'){
+      const imgs = [];
+      for (const ph of s.photos){ try { const b = await photoBytes(ph); if (b) imgs.push(await doc.embedJpg(b)); } catch(e){ console.error(e); } }
+      if (!imgs.length) continue;
+      y += 10;
+      if (imgs.length === 1){
+        const im = imgs[0]; let w = Math.min(380, R - L), h = w * im.height / im.width;
+        if (h > 330){ h = 330; w = h * im.width / im.height; }
+        need(h + 6); page.drawImage(im, {x: W/2 - w/2, y: H - y - h, width: w, height: h}); y += h + 10;
+      } else {
+        const gap = 14, cellW = (R - L - gap) / 2, maxH = 210;
+        for (let i = 0; i < imgs.length; i += 2){
+          const row = imgs.slice(i, i + 2).map(im => { let w = cellW, h = w * im.height / im.width; if (h > maxH){ h = maxH; w = h * im.width / im.height; } return {im, w, h}; });
+          const rh = Math.max(...row.map(r => r.h)); need(rh + 6);
+          row.forEach((r, j) => { const cx = row.length === 1 ? W/2 : (j === 0 ? R - cellW/2 : L + cellW/2); page.drawImage(r.im, {x: cx - r.w/2, y: H - y - rh + (rh - r.h)/2, width: r.w, height: r.h}); });
+          y += rh + 10;
+        }
+      }
+      continue;
+    }
+    const items = s.items.filter(x => (x.t||'').trim());
+    if (!(s.title||'').trim() && !(s.intro||'').trim() && !items.length) continue;
+    if ((s.title||'').trim()) heading(s.title.trim()); else y += 12;
+    if ((s.intro||'').trim()) para(s.intro);
+    let n = 0;
+    items.forEach(x => {
+      if (x.sub) para(x.t, {mark:'o', markX:R - 40, textX:R - 54, markSz:10});
+      else if (s.style === 'num') para(x.t, {mark:(++n) + '.', markX:R - 4, textX:R - 22});
+      else if (s.style === 'bullet') para(x.t, {mark:'•', markX:R - 16, textX:R - 30});
+      else para(x.t, {gap:4});
+    });
+  }
+  // הצהרה + חתימה
+  const decl = (c.declare||'').trim();
+  need(LH * 3 + 170);
+  y += 18;
+  page.drawLine({start:{x: L, y: H - y}, end:{x: R, y: H - y}, thickness: 1.2, color: gray});
+  y += 16;
+  if (decl) para(decl);
+  const sw = 115, sh = sw * sigImg.height / sigImg.width;
+  y += 24;
+  const sy = y + sh + 4; // החותמת מעל הקו
+  page.drawImage(sigImg, {x: 92, y: H - sy + 2, width: sw, height: sh});
+  drawLine(richItems('חתימה:', {b:true}), 250, sy, 12);
+  page.drawLine({start:{x: 88, y: H - sy - 3}, end:{x: 212, y: H - sy - 3}, thickness: 0.7, color: black});
+  return await doc.save();
+}
+
+async function submitChk(){
+  const c = UI.c;
+  if (!(c.place||'').trim()){ toast('צריך למלא את שם המקום'); const i = document.querySelector('[data-c=place]'); if (i) i.focus(); return; }
+  const btn = $('#cGo'); if (btn){ btn.disabled = true; btn.textContent = 'מפיק…'; }
+  try {
+    const bytes = await buildChkPdf(c);
+    const name = `אישור יציבות - ${c.place.trim()} - ${fmtD(c.date || today()).replace(/\./g, '-')}.pdf`.replace(/[\\/:*?"<>|]/g, '');
+    sqDownload(name, bytes);
+    const cid = Store.newId('checks');
+    let fid = '';
+    if (S.mode === 'cloud'){
+      try {
+        for (const s of c.sections) if (s.photos) for (const ph of s.photos) if (!ph.fid && ph.src) ph.fid = await storeFile(dataUrlBytes(ph.src), 'photo.jpg', {checkId:cid, photo:true});
+        saveCDraft();
+        fid = await storeFile(bytes, name, {checkId:cid});
+      } catch(e){ console.error(e); }
+    }
+    const copy = JSON.parse(JSON.stringify(c)); copy.sections.forEach(s => { if (s.photos) s.photos = s.photos.filter(ph => ph.fid).map(ph => ({fid:ph.fid})); });
+    await Store.set('checks', cid, {place:c.place.trim(), facility:(c.facility||'').trim(), siteId:c.siteId||'', date:c.date||today(), validUntil:c.validUntil||'', fileName:name, fid, c:copy, createdAt:Date.now(), by:(fbAuth && fbAuth.currentUser && fbAuth.currentUser.email) || ''});
+    const sv = $('#cSave'), site = c.siteId && S.projects.find(p => p.id === c.siteId);
+    if (site && sv && sv.checked){
+      const patch = {lastInspection: c.date || today()};
+      if (c.validUntil) patch.approvalExpiry = c.validUntil;
+      if (fid && !(site.docs||[]).some(d => d.fid === fid)) patch.docs = (site.docs||[]).concat({id:rid(), fid, name, size:bytes.length, at:Date.now()});
+      await upd(site, patch);
+      toast(fid ? 'הטופס הופק, נשמר בדוחות האתר ותאריכי האתר עודכנו' : 'הטופס הופק ותאריכי האתר עודכנו');
+    } else toast('הטופס הופק והורד');
+  } catch(e){ console.error(e); toast('הפקת ה-PDF נכשלה — בדוק את החיבור לאינטרנט ונסה שוב.'); }
+  if (btn){ btn.disabled = false; btn.textContent = '⬇ הפק PDF'; }
+}
+async function cPhotosAdd(si, files){
+  const sec = UI.c.sections[si]; if (!sec || !sec.photos) return;
+  for (const f of files){ if (!/^image\//.test(f.type)) continue; try { sec.photos.push(await shrinkImage(f)); } catch(e){ toast(`לא הצלחנו לקרוא את ${f.name}`); } }
+  saveCDraft(); rerenderChk();
+}
+async function cLoadPhotos(c){
+  for (const s of c.sections) if (s.photos) for (const ph of s.photos) if (!ph.src && ph.fid && S.mode === 'cloud'){
+    try { const b = await loadPdf({fid: ph.fid}); const u8 = new Uint8Array(await b.arrayBuffer()); ph.src = 'data:image/jpeg;base64,' + toB64(u8); } catch(e){ console.error(e); }
+  }
+}
+const CA = {
+  chkopen: el => go(el.dataset.id ? 'chk-' + el.dataset.id : 'chk'),
+  cgo: () => submitChk(),
+  creset: () => formOv({title:'טופס חדש', ok:'התחל מחדש', danger:true, body:'<p style="margin:0">הטיוטה הנוכחית תימחק ויתחיל טופס חדש עם הנוסח הרגיל. להמשיך?</p>', onOk: () => { const s = UI.c && UI.c.siteId && S.projects.find(p => p.id === UI.c.siteId); UI.c = newChk(s); saveCDraft(); rerenderChk(); window.scrollTo(0,0); }}),
+  cadd: el => { getCList(el.dataset.l).push({t:'', sub:false}); saveCDraft(); rerenderChk(); const t = document.querySelectorAll(`[data-c^="${el.dataset.l}."]`); if (t.length) t[t.length-1].focus(); },
+  cdel: el => { const l = el.dataset.l, i = +el.dataset.i; const go2 = () => { getCList(l).splice(i, 1); saveCDraft(); rerenderChk(); };
+    if (l === 'sections'){ const s = UI.c.sections[i]; confirmOv(`למחוק את ${s.kind === 'photos' ? 'בלוק התמונות' : `הנושא "${s.title || 'ללא כותרת'}"`}?`, go2); } else go2(); },
+  cmove: el => { const a = getCList(el.dataset.l), i = +el.dataset.i, j = i + (+el.dataset.d); if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; saveCDraft(); rerenderChk(); },
+  csub: el => { const x = UI.c.sections[+el.dataset.s].items[+el.dataset.i]; x.sub = !x.sub; saveCDraft(); rerenderChk(); },
+  cstyle: el => { UI.c.sections[+el.dataset.s].style = el.dataset.v; saveCDraft(); rerenderChk(); },
+  caddsec: () => { UI.c.sections.push({title:'', style:'bullet', intro:'', items:[{t:'', sub:false}]}); saveCDraft(); rerenderChk(); },
+  caddphotos: () => { UI.c.sections.push({kind:'photos', photos:[]}); saveCDraft(); rerenderChk(); },
+  cphdel: el => { UI.c.sections[+el.dataset.s].photos.splice(+el.dataset.i, 1); saveCDraft(); rerenderChk(); },
+  cdl: async el => { const x = S.checks.find(z => z.id === el.dataset.id); if (!x) return;
+    try { let bytes = null; if (x.fid && S.mode === 'cloud'){ try { const b = await loadPdf({fid:x.fid}); bytes = new Uint8Array(await b.arrayBuffer()); } catch(e){ bytes = null; } } if (!bytes) bytes = await buildChkPdf(x.c);
+      sqDownload(x.fileName || 'אישור יציבות.pdf', bytes); } catch(e){ console.error(e); toast('לא הצלחנו להוריד את הטופס'); } },
+  cdup: async el => { const x = S.checks.find(z => z.id === el.dataset.id); if (!x || !x.c) return;
+    const c = JSON.parse(JSON.stringify(x.c)); const d = today(); Object.assign(c, {date:d, validUntil:addMonths(d, 12), validManual:false});
+    toast('פותח עותק…'); await cLoadPhotos(c); UI.c = c; saveCDraft(); if (route().chk != null) rerenderChk(); else go('chk'); window.scrollTo(0,0); toast('נפתח עותק לעריכה — התאריכים עודכנו להיום'); },
+  cdelrec: el => { const x = S.checks.find(z => z.id === el.dataset.id); if (!x) return;
+    confirmOv(`למחוק את הטופס של "${x.place}" מהרשימה?`, () => { if (x.fid && !S.projects.some(p => (p.docs||[]).some(d => d.fid === x.fid))) deleteFile(x.fid); Store.remove('checks', x.id); }); }
+};
+document.addEventListener('input', e => {
+  const cp = e.target.dataset && e.target.dataset.c; if (!cp || !UI.c || cp === 'siteId') return;
+  setCPath(cp, e.target.value);
+  if (cp === 'date' && !UI.c.validManual && e.target.value){ UI.c.validUntil = addMonths(e.target.value, 12); const v = document.querySelector('[data-c=validUntil]'); if (v) v.value = UI.c.validUntil; }
+  if (cp === 'validUntil') UI.c.validManual = true;
+  saveCDraft(); qPrev(e.target);
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset && el.dataset.c === 'siteId' && UI.c){ const p = S.projects.find(x => x.id === el.value); if (p) chkFromSite(UI.c, p); else UI.c.siteId = ''; saveCDraft(); rerenderChk(); return; }
+  if (el.dataset && el.dataset.cphotos != null && UI.c){ cPhotosAdd(+el.dataset.cphotos, [...el.files]); el.value = ''; }
+});
+document.addEventListener('input', e => { if (e.target.id === 'sentCq'){ UI.sentC = e.target.value; $('#sentC').innerHTML = sentCInner(); } });
+
+Object.assign(A, CA);
+['cdl','chkopen'].forEach(k => READONLY_OK.add(k));
 /* חיפוש פרויקטים לפי שם */
 function searchHits(q){
   q = normName(q); if (!q) return [];
