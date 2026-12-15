@@ -436,6 +436,7 @@ function stageDueChip(p){
   const n = daysTo(sd.date);
   return `<span class="chip ${n < 0 ? 'red' : n <= Math.ceil(sd.days/4) ? 'amber' : ''}" title="יעד השלב הנוכחי (${sd.days} יום)">יעד שלב: ${fmtD(sd.date, {day:'numeric', month:'numeric'})}${n < 0 ? ' · באיחור' : ''}</span>`;
 }
+const archName = p => String((p.contacts && p.contacts.architect && p.contacts.architect.name) || '').trim();
 function sortProjects(arr){
   const by = UI.sort || 'urgency';
   const nm = (a,b) => String(a.name||'').localeCompare(String(b.name||''), 'he');
@@ -443,13 +444,14 @@ function sortProjects(arr){
   const kr = p => { const i = KINDS.indexOf(p.kind); return i < 0 ? 99 : i; };
   return arr.slice().sort(by === 'name' ? nm
     : by === 'type' ? (a,b) => (kr(a) - kr(b)) || kindLabel(a).localeCompare(kindLabel(b), 'he') || nm(a,b)
+    : by === 'arch' ? (a,b) => (!archName(a) - !archName(b)) || archName(a).localeCompare(archName(b), 'he') || nm(a,b)
     : by === 'status' ? (a,b) => ((a.stage||0) - (b.stage||0)) || nm(a,b)
     : (a,b) => (urgencyOf(b).lvl - urgencyOf(a).lvl) || dl(a,b) || nm(a,b));
 }
 function sortBar(){
   const by = UI.sort || 'urgency';
   const b = (k, l) => `<button type="button" class="${by===k?'on':''}" data-a="sortby" data-v="${k}">${l}</button>`;
-  return `<div class="sortbar"><span class="muted sm">מיון לפי:</span><div class="seg">${b('urgency','דחיפות')}${b('name','שם')}${b('status','סטטוס')}${b('type','סוג פרויקט')}</div></div>`;
+  return `<div class="sortbar"><span class="muted sm">מיון לפי:</span><div class="seg">${b('urgency','דחיפות')}${b('name','שם')}${b('status','סטטוס')}${b('type','סוג פרויקט')}${b('arch','אדריכל')}</div></div>`;
 }
 const normName = s => String(s||'').trim().replace(/\s+/g, ' ').toLowerCase();
 const nameTaken = (name, exceptId) => S.projects.find(p => p.id !== exceptId && normName(p.name) === normName(name));
@@ -641,7 +643,7 @@ function homeView(){
   <div class="pipe">${STAGES.map((s,i) => `<button data-a="tab" data-i="${i}"><span class="pn">${W.filter(p => (p.stage||0) === i).length}</span><span class="pl">${i+1}. ${s.tab}</span></button>`).join('')}</div>
   ${rows.length ? `${sortBar()}<table class="tbl"><thead><tr><th>פרויקט</th><th>שלב נוכחי</th><th>דחיפות</th><th class="hide-m">תאריך יעד</th><th class="hide-m">משימות פתוחות</th><th class="hide-m">עדכון אחרון</th></tr></thead><tbody>
     ${rows.map(p => { const lt = lateTasks(p).length, lr = lastReport(p); return `<tr data-a="open" data-id="${esc(p.id)}">
-      <td><b>${esc(p.name||'ללא שם')}</b><div class="muted sm">${esc([kindLabel(p), p.clientName, p.location].filter(Boolean).join(' · '))}</div></td>
+      <td><b>${esc(p.name||'ללא שם')}</b><div class="muted sm">${esc([kindLabel(p), p.clientName, p.location].filter(Boolean).join(' · '))}</div>${UI.sort === 'arch' ? `<div class="sm" style="color:var(--green);margin-top:2px">אדריכל: ${archName(p) ? esc(archName(p)) : '<span class="muted">לא הוזן</span>'}</div>` : ''}</td>
       <td>${stageCell(p)}</td>
       <td>${urgChip(p).replace('דחיפות ', '')}</td>
       <td class="hide-m">${p.deadline || stageDue(p) ? `${p.deadline ? dueChip(p.deadline) : ''}${stageDue(p) ? `<div style="margin-top:3px">${stageDueChip(p)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
@@ -664,6 +666,7 @@ function card(p){
   return `<div class="pcard" data-a="open" data-id="${esc(p.id)}">
     <h3>${esc(p.name || 'ללא שם')}</h3>
     ${p.clientName || p.location ? `<div class="muted sm">${esc([p.clientName, p.location].filter(Boolean).join(' · '))}</div>` : ''}
+    ${UI.sort === 'arch' && !insp ? `<div class="sm" style="color:var(--green)">אדריכל: ${archName(p) ? esc(archName(p)) : '<span class="muted">לא הוזן</span>'}</div>` : ''}
     <div class="row">${insp ? inspChip(p.inspStatus) + (p.inspDate ? `<span class="chip">בדיקה: ${fmtD(p.inspDate)}</span>` : '') : urgChip(p) + stageDueChip(p) + (p.kind ? `<span class="chip">${esc(kindLabel(p))}</span>` : '')}${dueChip(p.deadline)}${open ? `<span class="chip">${open} משימות פתוחות</span>` : ''}${late ? `<span class="chip red">${late} באיחור</span>` : ''}</div>
     ${lr ? `<div class="lastrep">📝 ${fmtD(lr.date)} — ${esc(lr.text)}</div>` : ''}
     ${p.contractAmount ? `<div class="bar"><i style="width:${Math.min(100,pct(p))}%"></i></div><div class="muted sm">שולם ${pct(p)}% מתוך ${money(p.contractAmount)}</div>` : ''}
