@@ -109,6 +109,68 @@ main{max-width:1440px;margin:0 auto;padding:22px 20px 80px}
 .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1);color:var(--ink)}
 .k-insp{background:#e2f3f3;color:#0b6c6c}
 .hbtn.on{background:#26352c;box-shadow:inset 0 -3px 0 var(--accent)}
+
+/* ===== פרויקט חירן ===== */
+:root{--teal:#0f6b7d;--teal-soft:#e2f1f4;--teal-dark:#0a4f5d}
+.chip.teal{background:var(--teal-soft);color:var(--teal)}
+body.hr .tabsbar{display:none}
+body.hr header{border-bottom-color:var(--teal)}
+body.hr main{padding-top:0}
+.hrbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--teal);color:#fff;margin:0 -20px 18px;padding:12px 20px;border-radius:0 0 14px 14px}
+.hrb-t{display:flex;align-items:center;gap:10px}.hrb-t b{display:block;font-size:17px}.hrb-t span{font-size:12.5px;opacity:.8}
+.hrb-ic{font-size:26px;line-height:1}
+.hrnav{display:flex;gap:4px;background:rgba(255,255,255,.12);border-radius:10px;padding:3px}
+.hrnav button{border:0;background:none;color:#fff;padding:7px 14px;border-radius:8px;font-weight:600;font-size:14px;opacity:.85}
+.hrnav button.on{background:#fff;color:var(--teal);opacity:1}
+.hrnav .c{font-size:11.5px;background:rgba(0,0,0,.15);border-radius:10px;padding:1px 7px;margin-right:4px}.hrnav button.on .c{background:var(--teal-soft)}
+.hrback{background:rgba(255,255,255,.14);color:#fff;border-color:transparent}.hrback:hover{background:rgba(255,255,255,.25)}
+.hrreport{border-right:4px solid var(--teal)}
+.hstats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+button.stat{text-align:right;font:inherit;color:inherit;cursor:pointer}button.stat:hover{border-color:var(--teal)}
+.hbar{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:10px 0 6px}.hbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#2a9db3);border-radius:6px}
+.hpipe{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:12px}
+.hpipe button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:right;display:flex;flex-direction:column;gap:1px}.hpipe button:hover{border-color:var(--teal)}
+.hpipe .pn{font-size:20px;font-weight:800;color:var(--teal)}.hpipe .pl{font-size:12.5px;color:var(--ink2);font-weight:600}
+.hgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.hgrid3 .box{margin-bottom:12px}
+.hli{display:flex;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid var(--soft);cursor:pointer;font-size:14px}.hli:last-child{border-bottom:0}.hli:hover{background:#f7fafa}
+.hli b{white-space:nowrap;color:var(--teal)}.hli-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hres{margin-top:8px}
+.htools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.htools #hQ{flex:1 1 240px;max-width:340px}.htools select.in{width:auto;padding:7px 10px;font-size:14px}
+.hbulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--teal-soft);border:1px solid #bfdfe6;border-radius:10px;padding:8px 12px;margin-bottom:8px;position:sticky;top:6px;z-index:6}
+.hbulk select.in{width:auto;padding:6px 8px;font-size:13.5px}
+.tblwrap{overflow-x:auto}
+.htbl td{padding:7px 10px}.htbl th{padding:9px 10px}
+.htbl .hck{width:34px;text-align:center}.htbl tr.sel td{background:#f0f8fa}
+.hsort{cursor:pointer;user-select:none;white-space:nowrap}.hsort:hover{color:var(--ink)}.hsort.on{color:var(--teal)}
+.hqs{padding:4px 6px;font-size:13px;width:auto;max-width:170px;background:#fff}
+.hqs.st-active{color:var(--teal);font-weight:700}.hqs.st-done{color:var(--green);font-weight:700}.hqs.st-pending{color:var(--amber);font-weight:700}
+.hpager{display:flex;gap:12px;align-items:center;justify-content:center;margin:14px 0}
+.hstages{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.hstages button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px;font-size:13px;font-weight:600;color:var(--ink2);display:flex;gap:6px;align-items:center;text-align:right}
+.hstages button span{width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11.5px}
+.hstages button.past{color:var(--teal)}.hstages button.past span{background:var(--teal-soft)}
+.hstages button.cur{background:var(--teal);color:#fff;border-color:var(--teal)}.hstages button.cur span{background:#fff;color:var(--teal)}
+.hstseg button.on.st-active{color:var(--teal)}.hstseg button.on.st-done{color:var(--green)}.hstseg button.on.st-pending{color:var(--amber)}
+.htaskadd{display:grid;grid-template-columns:1fr 140px 120px 90px auto;gap:6px;margin-bottom:10px}
+.hcont{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--soft)}
+.hcadd{display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:6px;margin-top:10px}
+.hdcat{font-size:12.5px;font-weight:700;color:var(--teal);margin:10px 0 2px}
+.hdcatsel{width:auto;padding:3px 6px;font-size:12.5px}
+.hnote{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:8px}.hnote.pin{border-color:#f0d49a;background:#fffaf0}
+.hnote .rh{display:flex;gap:6px;align-items:center;margin-bottom:4px}
+.hlog{max-height:320px;overflow:auto;font-size:13.5px;line-height:1.7}.hlog > div{border-bottom:1px dashed var(--soft);padding:3px 0}
+.report.old{opacity:.8}
+.hrhome{display:flex;align-items:center;gap:16px;flex-wrap:wrap;width:100%;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 18px;margin-bottom:16px;text-align:right;font:inherit;cursor:pointer;box-shadow:0 2px 10px rgba(15,107,125,.25)}
+.hrhome:hover{background:var(--teal-dark)}
+.hrh-t{flex:1;min-width:170px}.hrh-t b{display:block;font-size:17px}.hrh-t span{font-size:12.5px;opacity:.85}
+.hrh-k{font-size:12px;opacity:.9;text-align:center;min-width:56px}.hrh-k b{display:block;font-size:19px}.hrh-k.red b{color:#ffd0cb}
+.hrh-go{background:#fff;color:var(--teal);border-radius:8px;padding:7px 14px;font-weight:700;font-size:14px}
+@media (max-width:820px){
+  .hrbar{margin:0 -10px 14px;padding:10px}.hstats{grid-template-columns:repeat(2,1fr)}.hgrid3{grid-template-columns:1fr}
+  .hpipe,.hstages{grid-template-columns:repeat(2,1fr)}.htaskadd,.hcadd{grid-template-columns:1fr 1fr}.htaskadd [name=title],.htaskadd button{grid-column:1/-1}
+  .hrh-k{min-width:44px}.htbl .hqs{min-width:104px}
+}
 /* התאמה אוטומטית של הסרגל העליון לרוחב המסך (ראו fitBars) */
 .hwrap.f1 .who{display:none}
 .hwrap.f2 .brand{display:none}
@@ -352,7 +414,7 @@ ol.steps-ol{margin:0;padding-right:20px;line-height:1.8}
   <div class="err" id="loginErr"></div>
   <button class="btn primary" style="justify-content:center">כניסה</button>
 </form></div>
-<input type="file" id="fileIn" accept="application/pdf,.pdf" multiple class="hidden">
+<input type="file" id="fileIn" accept="application/pdf,.pdf" multiple class="hidden"><input type="file" id="hFileIn" accept="application/pdf,.pdf" multiple class="hidden">
 
 <script>
 const STAGES = [
@@ -499,7 +561,7 @@ function dueChip(d){
 }
 
 /* ===== storage ===== */
-const S = { projects:[], events:[], directory:[], quotes:[], checks:[], gtasks:[], mode:'loading', ro:false, assets:null, downloads:null, loaded:{} };
+const S = { projects:[], events:[], directory:[], quotes:[], checks:[], gtasks:[], hv:[], hmeta:{}, mode:'loading', ro:false, assets:null, downloads:null, loaded:{} };
 const UI = { cal:null, dirQ:'', archOpen:false, migrated:{}, autoT:{} };
 let fbAuth = null, fs = null;
 const Store = {
@@ -530,6 +592,8 @@ const Store = {
     this.listen('events', a => S.events = a);
     this.listen('quotes', a => { S.quotes = a.sort((x,y) => (y.createdAt||0) - (x.createdAt||0)); const sq = document.getElementById('sentQ'); if (sq) sq.innerHTML = sentQInner(); });
     this.listen('gtasks', a => S.gtasks = a);
+    this.listen('hiranVillas', a => S.hv = a);
+    this.listen('hiranMeta', a => S.hmeta = a.find(x => x.id === 'main') || {});
     this.listen('checks', a => { S.checks = a.sort((x,y) => (y.createdAt||0) - (x.createdAt||0)); const sc = document.getElementById('sentC'); if (sc) sc.innerHTML = sentCInner(); });
     this.listen('directory', a => S.directory = a.sort((x,y) => String(x.name).localeCompare(String(y.name), 'he')));
   },
@@ -601,6 +665,9 @@ function route(){
   if (h === 'done') return {done:true};
   if (h === 'insp') return {insp:true};
   if (h === 'gtasks') return {gtasks:true};
+  if (h === 'hiran') return {hiran:'dash'};
+  if (h === 'hiran-list') return {hiran:'list'};
+  if (h.startsWith('hv-')) return {hv:h.slice(3)};
   if (h === 'docs') return {docs:true};
   if (h.startsWith('doc-')) return {doc:h.slice(4)};
   if (h === 'chk') return {chk:''};
@@ -614,10 +681,11 @@ const go = h => { if (location.hash.slice(1) === h) render(); else location.hash
 function render(){
   renderTabs();
   const r = route(), m = $('#main');
+  document.body.classList.toggle('hr', !!(r.hiran || r.hv));
   if (r.chk != null && $('#chkForm')){ const sc = $('#sentC'); if (sc) sc.innerHTML = sentCInner(); if (ovKind === 'calendar' || ovKind === 'directory') renderOv(); return; } // לא לאפס טופס בזמן מילוי
   const df = $('#docForm') || $('#quoteForm'); if (r.doc && df && df.dataset.t === r.doc){ const sq = $('#sentQ'); if (sq) sq.innerHTML = sentQInner(); if (ovKind === 'calendar' || ovKind === 'directory') renderOv(); return; } // לא לאפס טופס בזמן מילוי
   m.innerHTML = !S.loaded.projects ? '<div class="empty">טוען פרויקטים…</div>'
-    : r.id ? projectView(r.id) : r.done ? doneView() : r.docs ? docsView() : r.doc ? docFormView(r.doc) : r.chk != null ? chkView(r.chk) : r.insp ? inspView() : r.gtasks ? gtasksView() : r.home ? homeView() : listView(r.tab);
+    : r.id ? projectView(r.id) : r.done ? doneView() : r.docs ? docsView() : r.doc ? docFormView(r.doc) : r.chk != null ? chkView(r.chk) : r.insp ? inspView() : r.gtasks ? gtasksView() : r.hiran === 'dash' ? hDashView() : r.hiran === 'list' ? hListView() : r.hv ? hVillaView(r.hv) : r.home ? homeView() : listView(r.tab);
   lock(m);
   if (r.doc) initDocForm(r.doc);
   if (ovKind === 'calendar' || ovKind === 'directory') renderOv();
@@ -662,6 +730,7 @@ function homeView(){
   const rows = sortProjects(W);
   const up = calItems().filter(i => { const d = daysTo(i.date); return d >= 0 && d <= 7; }).sort(byDateTime).slice(0, 8);
   return `<div class="stage-h"><h1>סיכום פרויקטים פתוחים</h1><p>${new Date().toLocaleDateString('he-IL', {weekday:'long', day:'numeric', month:'long', year:'numeric'})}</p></div>
+  ${hHomeCard()}
   <div class="stats">
     <div class="stat"><div class="k">פרויקטים פתוחים</div><div class="v">${P.length}</div></div>
     <div class="stat"><div class="k">פרויקטים עם איחור</div><div class="v ${late?'red':''}">${late}</div></div>
@@ -2328,6 +2397,393 @@ document.addEventListener('toggle', e => { if (e.target.matches && e.target.matc
 
 Object.assign(A, GA);
 READONLY_OK.add('gtasks');
+/* ===================================================================
+   סביבת עבודה ייעודית: פרויקט חירן (500 וילות)
+   נפרדת לגמרי מהמשרד — אוספים משלה: hiranVillas, hiranMeta
+   =================================================================== */
+const H_TARGET = 500;
+const H_ST = [['notstarted','טרם התחיל'], ['pending','ממתין'], ['active','פעיל'], ['done','הושלם']];
+const H_STL = Object.fromEntries(H_ST);
+const H_STAGES = STAGES.map(s => s.tab);
+const H_PRI = ['נמוכה','רגילה','גבוהה','דחופה'];
+const H_DOCCAT = ['תכניות','חישובים סטטיים','היתרים ואישורים','דוחות פיקוח','חוזים והצעות','אחר'];
+const H_ROLES = ['לקוח','אדריכל','קבלן','יועץ קרקע','מודד','יועץ אינסטלציה','יועץ חשמל','מפקח','אחר'];
+const H_PAGE = 50;
+const hBy = () => (fbAuth && fbAuth.currentUser && fbAuth.currentUser.email) || '';
+const hSt = v => H_STL[v.status] ? v.status : 'notstarted';
+const hStChip = v => { const s = hSt(v), c = {notstarted:'', pending:'amber', active:'teal', done:'green'}[s]; return `<span class="chip ${c}">${H_STL[s]}</span>`; };
+const hOpenT = v => (v.tasks||[]).filter(t => !t.done);
+const hLateT = v => hOpenT(v).filter(t => t.deadline && daysTo(t.deadline) < 0);
+const hNext = v => { if (hSt(v) === 'done') return ''; const ds = hOpenT(v).map(t => t.deadline).filter(Boolean); if (v.deadline) ds.push(v.deadline); return ds.sort()[0] || ''; };
+const hLate = v => hLateT(v).length > 0 || (hSt(v) !== 'done' && v.deadline && daysTo(v.deadline) < 0);
+const hProg = v => { const s = hSt(v); return s === 'done' ? 1 : s === 'notstarted' ? 0 : Math.min(0.95, ((+v.stage||0) + 0.5) / H_STAGES.length); };
+const hName = v => 'וילה ' + (v.num || '?');
+const numCmp = (a, b) => String(a||'').localeCompare(String(b||''), 'he', {numeric:true});
+const hLastUpd = v => Math.max(v.updatedAt||0, v.createdAt||0);
+const hEngineers = () => [...new Set(S.hv.map(v => (v.engineer||'').trim()).filter(Boolean))].sort((a,b) => a.localeCompare(b, 'he'));
+const hFind = id => S.hv.find(v => v.id === id);
+const hRoute = () => { const r = route(); return r.hiran || r.hv; };
+
+function hUpd(v, patch, logText){
+  const p = Object.assign({}, patch, {updatedAt: Date.now()});
+  if (logText) p.log = (v.log||[]).concat({at: Date.now(), by: hBy(), t: logText}).slice(-200);
+  Object.assign(v, p); // עדכון מקומי מיידי (התצוגה תתעדכן גם מהמאזין)
+  return Store.update('hiranVillas', v.id, p);
+}
+
+/* ---------- סינון, מיון ---------- */
+function hFiltered(){
+  const F = UI.hf || (UI.hf = {q:'', st:'', stage:'', eng:'', due:'', sort:'num', dir:1, page:0});
+  const q = normName(F.q);
+  let a = S.hv.filter(v => {
+    if (q && ![v.num, v.plot, v.client, v.engineer, v.desc].some(x => normName(x).includes(q))) return false;
+    if (F.st && hSt(v) !== F.st) return false;
+    if (F.stage !== '' && F.stage != null && String(+v.stage||0) !== String(F.stage)) return false;
+    if (F.eng && (F.eng === '—' ? (v.engineer||'').trim() : (v.engineer||'').trim() !== F.eng)) return false;
+    if (F.due){ const n = hNext(v), d = n ? daysTo(n) : null;
+      if (F.due === 'late' && !hLate(v)) return false;
+      if (F.due === 'week' && !(d != null && d >= 0 && d <= 7)) return false;
+      if (F.due === 'month' && !(d != null && d >= 0 && d <= 30)) return false;
+      if (F.due === 'none' && n) return false; }
+    return true;
+  });
+  const key = {num: v => v.num, plot: v => v.plot, client: v => v.client||'', eng: v => v.engineer||'', stage: v => +v.stage||0,
+    st: v => H_ST.findIndex(s => s[0] === hSt(v)), next: v => hNext(v) || '9999', tasks: v => hOpenT(v).length, upd: v => hLastUpd(v)}[F.sort] || (v => v.num);
+  a.sort((x, y) => { const A1 = key(x), B1 = key(y); const c = typeof A1 === 'number' ? A1 - B1 : numCmp(A1, B1); return (c || numCmp(x.num, y.num)) * F.dir; });
+  return a;
+}
+
+/* ---------- מעטפת סביבת העבודה ---------- */
+function hShell(active, body){
+  return `<div class="hrbar"><div class="hrb-t"><span class="hrb-ic">🏘</span><div><b>פרויקט חירן</b><span>סביבת עבודה נפרדת · ${H_TARGET} וילות</span></div></div>
+    <nav class="hrnav"><button class="${active==='dash'?'on':''}" data-a="hgo" data-h="hiran">לוח בקרה</button><button class="${active==='list'?'on':''}" data-a="hgo" data-h="hiran-list">כל הווילות <span class="c">${S.hv.length}</span></button></nav>
+    <span style="flex:1"></span><button class="btn sm hrback" data-a="home">→ חזרה למשרד</button></div>${body}`;
+}
+
+/* ---------- לוח בקרה ---------- */
+function hDashView(){
+  const V = S.hv, cnt = k => V.filter(v => hSt(v) === k).length;
+  const prog = V.length ? Math.round(V.reduce((a, v) => a + hProg(v), 0) / Math.max(V.length, 1) * 100) : 0;
+  const pr1 = x => x > 0 && x < 10 ? Math.round(x * 10) / 10 : Math.round(x);
+  const progAll = pr1(V.reduce((a, v) => a + hProg(v), 0) / H_TARGET * 100);
+  const M = S.hmeta || {};
+  const allT = V.flatMap(v => hOpenT(v).filter(t => t.deadline).map(t => ({v, t})));
+  const late = allT.filter(x => daysTo(x.t.deadline) < 0).sort((a,b) => a.t.deadline.localeCompare(b.t.deadline));
+  const lateV = V.filter(v => hSt(v) !== 'done' && v.deadline && daysTo(v.deadline) < 0);
+  const up = allT.filter(x => { const d = daysTo(x.t.deadline); return d >= 0 && d <= 14; }).map(x => ({v:x.v, d:x.t.deadline, t:x.t.title, who:x.t.assignee, pri:x.t.priority}))
+    .concat(V.filter(v => hSt(v) !== 'done' && v.deadline && daysTo(v.deadline) >= 0 && daysTo(v.deadline) <= 14).map(v => ({v, d:v.deadline, t:'יעד סיום הווילה'})))
+    .sort((a,b) => a.d.localeCompare(b.d));
+  const recent = V.flatMap(v => (v.log||[]).map(l => ({v, l}))).sort((a,b) => b.l.at - a.l.at).slice(0, 12);
+  const stageCounts = H_STAGES.map((s, i) => V.filter(v => hSt(v) !== 'done' && hSt(v) !== 'notstarted' && (+v.stage||0) === i).length);
+  const item = (v, main, sub, chip) => `<div class="hli" data-a="hvopen" data-id="${esc(v.id)}"><b>${esc(hName(v))}</b><span class="hli-t">${esc(main)}${sub ? `<span class="muted sm"> · ${esc(sub)}</span>` : ''}</span>${chip||''}</div>`;
+  const hist = (M.history||[]).slice().sort((a,b) => (b.at||0) - (a.at||0));
+  return hShell('dash', `
+  <div class="box hrreport"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h2 style="margin-bottom:4px">דוח סטטוס כללי לפרויקט</h2>
+      <div class="muted sm">${M.reportDate ? `עודכן לאחרונה: <b>${fmtD(M.reportDate, {weekday:'short', day:'numeric', month:'numeric', year:'numeric'})}</b>${M.reportBy ? ' · ' + esc(M.reportBy) : ''}` : 'טרם נכתב דוח'}</div></div>
+      <button class="btn sm edit-only" data-a="hrepedit">✎ ${M.report ? 'עדכון הדוח' : 'כתיבת דוח'}</button></div>
+    ${M.report ? `<div class="rt" style="margin-top:10px">${esc(M.report)}</div>` : '<div class="muted sm" style="margin-top:8px">כאן יופיע תיאור מצב הפרויקט הכולל — מה התקדם, מה מעכב, ומה הצעדים הבאים.</div>'}
+    ${hist.length ? `<details class="arch" style="margin-top:10px"><summary>היסטוריית דוחות (${hist.length})</summary>${hist.map(h => `<div class="report"><div class="rh"><b>${fmtD(h.date)}</b>${h.by ? `<span class="muted sm">· ${esc(h.by)}</span>` : ''}</div><div class="rt">${esc(h.text)}</div></div>`).join('')}</details>` : ''}
+  </div>
+  <div class="hstats">
+    <div class="stat"><div class="k">סה״כ וילות</div><div class="v">${V.length}<span class="muted" style="font-size:15px;font-weight:600"> / ${H_TARGET}</span></div></div>
+    <button class="stat" data-a="hfilter" data-k="st" data-v="done"><div class="k">הושלמו</div><div class="v" style="color:var(--green)">${cnt('done')}</div></button>
+    <button class="stat" data-a="hfilter" data-k="st" data-v="active"><div class="k">פעילות</div><div class="v" style="color:var(--teal)">${cnt('active')}</div></button>
+    <button class="stat" data-a="hfilter" data-k="st" data-v="pending"><div class="k">ממתינות</div><div class="v" style="color:var(--amber)">${cnt('pending')}</div></button>
+    <button class="stat" data-a="hfilter" data-k="st" data-v="notstarted"><div class="k">טרם התחילו</div><div class="v">${cnt('notstarted') + Math.max(0, H_TARGET - V.length)}</div>${V.length < H_TARGET ? `<div class="muted sm">${H_TARGET - V.length} עדיין לא הוקמו במערכת</div>` : ''}</button>
+  </div>
+  <div class="box"><div class="row"><input class="in" id="hDashQ" placeholder="🔍 מספר וילה, מגרש, לקוח או מהנדס…" style="flex:1"><button class="btn primary edit-only" data-a="hvnew">+ וילה חדשה</button><button class="btn edit-only" data-a="hvbulknew">יצירה מרובה</button></div>
+    <div id="hDashRes"></div></div>
+  <div class="box"><div class="row"><h2 style="margin:0;flex:1">התקדמות כוללת</h2><b style="font-size:22px">${progAll}%</b></div>
+    <div class="hbar"><i style="width:${progAll}%"></i></div>
+    <div class="muted sm">${V.length && V.length < H_TARGET ? `מתוך ${H_TARGET} וילות (בווילות שהוקמו במערכת: ${prog}%) · ` : ''}החישוב לפי סטטוס ושלב התכנון של כל וילה.</div>
+    <div class="hpipe">${H_STAGES.map((s, i) => `<button data-a="hfilter" data-k="stage" data-v="${i}"><span class="pn">${stageCounts[i]}</span><span class="pl">${i+1}. ${esc(s)}</span></button>`).join('')}</div></div>
+  <div class="hgrid3">
+    <div class="box"><h2>באיחור <span class="chip ${late.length + lateV.length ? 'red' : ''}">${late.length + lateV.length}</span></h2>
+      ${late.slice(0, 10).map(x => item(x.v, x.t.title, x.t.assignee, `<span class="chip red">${fmtD(x.t.deadline)}</span>`)).join('')}
+      ${lateV.slice(0, 5).map(v => item(v, 'יעד סיום הווילה', '', `<span class="chip red">${fmtD(v.deadline)}</span>`)).join('')}
+      ${late.length + lateV.length > 15 ? `<button class="btn link sm" data-a="hfilter" data-k="due" data-v="late">הצג את כל הווילות באיחור ←</button>` : ''}
+      ${late.length + lateV.length ? '' : '<div class="muted sm">אין משימות באיחור 👍</div>'}</div>
+    <div class="box"><h2>יעדים קרובים <span class="muted sm">14 יום</span></h2>
+      ${up.slice(0, 12).map(x => item(x.v, x.t, x.who, `<span class="chip ${daysTo(x.d) <= 2 ? 'amber' : ''}">${daysTo(x.d) === 0 ? 'היום' : daysTo(x.d) === 1 ? 'מחר' : fmtD(x.d)}</span>`)).join('') || '<div class="muted sm">אין יעדים בשבועיים הקרובים.</div>'}</div>
+    <div class="box"><h2>עדכונים אחרונים</h2>
+      ${recent.map(x => item(x.v, x.l.t, x.l.by ? x.l.by.split('@')[0] : '', `<span class="muted sm" style="white-space:nowrap">${hAgo(x.l.at)}</span>`)).join('') || '<div class="muted sm">עדיין אין עדכונים.</div>'}</div>
+  </div>
+  `);
+}
+function hAgo(t){ const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'עכשיו'; if (m < 60) return `לפני ${m} ד׳`; const h = Math.round(m / 60); if (h < 24) return `לפני ${h} ש׳`; const d = Math.round(h / 24); return d < 8 ? `לפני ${d} ימים` : fmtTs(t); }
+function hDashRes(q){
+  q = normName(q); if (!q) return '';
+  const hits = S.hv.filter(v => [v.num, v.plot, v.client, v.engineer].some(x => normName(x).includes(q))).sort((a,b) => numCmp(a.num, b.num));
+  return `<div class="hres">${hits.slice(0, 8).map(v => `<div class="hli" data-a="hvopen" data-id="${esc(v.id)}"><b>${esc(hName(v))}</b><span class="hli-t">${esc([v.plot ? 'מגרש ' + v.plot : '', v.client, v.engineer].filter(Boolean).join(' · '))}</span>${hStChip(v)}</div>`).join('') || '<div class="muted sm" style="padding:6px 0">לא נמצאו וילות.</div>'}
+    ${hits.length > 8 ? `<button class="btn link sm" data-a="hsearchall">הצג את כל ${hits.length} התוצאות בטבלה ←</button>` : ''}</div>`;
+}
+
+/* ---------- טבלת וילות ---------- */
+function hListView(){
+  const F = UI.hf || (hFiltered(), UI.hf), engs = hEngineers();
+  const sel = (k, opts, ph) => `<select class="in" data-hfk="${k}"><option value="">${ph}</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${String(F[k]) === String(v) && F[k] !== '' ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const on = F.q || F.st || F.stage !== '' || F.eng || F.due;
+  return hShell('list', `
+  <div class="htools">
+    <input class="in" id="hQ" placeholder="🔍 חיפוש: וילה, מגרש, לקוח, מהנדס…" value="${esc(F.q)}">
+    ${sel('st', H_ST, 'כל הסטטוסים')}
+    ${sel('stage', H_STAGES.map((s, i) => [i, `${i+1}. ${s}`]), 'כל השלבים')}
+    ${sel('eng', engs.map(e => [e, e]).concat([['—', 'ללא מהנדס']]), 'כל המהנדסים')}
+    ${sel('due', [['late','באיחור'],['week','יעד ב-7 ימים'],['month','יעד ב-30 יום'],['none','ללא יעד']], 'כל היעדים')}
+    ${on ? '<button class="btn link sm" data-a="hfclear">✕ נקה סינון</button>' : ''}
+    <span style="flex:1"></span>
+    <button class="btn sm" data-a="hxls" title="ייצוא הווילות המסוננות לאקסל">⬇ אקסל</button>
+    <button class="btn sm edit-only" data-a="hvbulknew">יצירה מרובה</button>
+    <button class="btn primary sm edit-only" data-a="hvnew">+ וילה חדשה</button>
+  </div>
+  <div id="hTbl">${hTable()}</div>`);
+}
+function hTable(){
+  const F = UI.hf, all = hFiltered(), pages = Math.max(1, Math.ceil(all.length / H_PAGE));
+  if (F.page >= pages) F.page = pages - 1;
+  UI.hOrder = all.map(v => v.id);
+  const rows = all.slice(F.page * H_PAGE, (F.page + 1) * H_PAGE);
+  const sel = UI.hSel || (UI.hSel = new Set());
+  [...sel].forEach(id => { if (!hFind(id)) sel.delete(id); });
+  const th = (k, l, cls='') => `<th class="${cls} hsort ${F.sort===k?'on':''}" data-a="hsort" data-k="${k}">${l}${F.sort===k ? (F.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+  const allSel = all.length && all.every(v => sel.has(v.id));
+  if (!S.hv.length) return `<div class="empty"><b>עדיין אין וילות בפרויקט</b>לחץ על "+ וילה חדשה", או על "יצירה מרובה" כדי להקים בבת אחת את כל הווילות (למשל 1–500).</div>`;
+  return `${sel.size ? `<div class="hbulk edit-only"><b>${sel.size} נבחרו</b>
+      <select class="in" data-hbulk="status"><option value="">שנה סטטוס…</option>${H_ST.map(([k, l]) => `<option value="${k}">${l}</option>`).join('')}</select>
+      <select class="in" data-hbulk="stage"><option value="">שנה שלב…</option>${H_STAGES.map((s, i) => `<option value="${i}">${i+1}. ${esc(s)}</option>`).join('')}</select>
+      <button class="btn sm" data-a="hbulkeng">שייך מהנדס…</button>
+      <button class="btn sm" data-a="hbulktask">+ משימה לכולן…</button>
+      <span style="flex:1"></span><button class="btn link sm" data-a="hselnone">בטל בחירה</button><button class="btn sm danger" data-a="hbulkdel">מחק</button></div>` : ''}
+  <div class="muted sm" style="margin:0 2px 6px">${all.length === S.hv.length ? `${all.length} וילות` : `${all.length} מתוך ${S.hv.length} וילות`}</div>
+  ${all.length ? `<div class="tblwrap"><table class="tbl htbl"><thead><tr>
+    <th class="hck"><input type="checkbox" data-hselall ${allSel ? 'checked' : ''} title="בחר את כל הווילות המסוננות"></th>
+    ${th('num','וילה / מגרש')}${th('client','לקוח')}${th('eng','מהנדס','hide-m')}${th('stage','שלב תכנון')}${th('st','סטטוס')}${th('next','יעד הבא','hide-m')}${th('tasks','משימות','hide-m')}${th('upd','עדכון אחרון','hide-m')}
+  </tr></thead><tbody>${rows.map(v => { const n = hNext(v), lt = hLateT(v).length, ot = hOpenT(v).length;
+    return `<tr data-a="hvopen" data-id="${esc(v.id)}" class="${sel.has(v.id) ? 'sel' : ''}">
+      <td class="hck"><input type="checkbox" data-hsel="${esc(v.id)}" ${sel.has(v.id) ? 'checked' : ''}></td>
+      <td><b>${esc(hName(v))}</b>${v.plot ? `<div class="muted sm">מגרש ${esc(v.plot)}</div>` : ''}</td>
+      <td>${esc(v.client || '') || '<span class="muted">—</span>'}</td>
+      <td class="hide-m">${esc(v.engineer || '') || '<span class="muted">—</span>'}</td>
+      <td><select class="in hqs" data-hqstage="${esc(v.id)}">${H_STAGES.map((s, i) => `<option value="${i}" ${(+v.stage||0) === i ? 'selected' : ''}>${i+1}. ${esc(s)}</option>`).join('')}</select></td>
+      <td><select class="in hqs st-${hSt(v)}" data-hqst="${esc(v.id)}">${H_ST.map(([k, l]) => `<option value="${k}" ${hSt(v) === k ? 'selected' : ''}>${l}</option>`).join('')}</select></td>
+      <td class="hide-m">${n ? dueChip(n) : '<span class="muted">—</span>'}</td>
+      <td class="hide-m">${ot || '<span class="muted">0</span>'}${lt ? ` <span class="chip red">${lt} באיחור</span>` : ''}</td>
+      <td class="hide-m"><span class="sm">${hLastUpd(v) ? hAgo(hLastUpd(v)) : '—'}</span></td></tr>`; }).join('')}</tbody></table></div>
+  ${pages > 1 ? `<div class="hpager"><button class="btn sm" data-a="hpage" data-d="-1" ${F.page === 0 ? 'disabled' : ''}>→ הקודם</button><span>עמוד ${F.page + 1} מתוך ${pages}</span><button class="btn sm" data-a="hpage" data-d="1" ${F.page >= pages - 1 ? 'disabled' : ''}>הבא ←</button></div>` : ''}`
+  : '<div class="empty"><b>לא נמצאו וילות</b>נסה לשנות את החיפוש או את הסינון.</div>'}`;
+}
+function hRefreshTable(){ const t = $('#hTbl'); if (t){ t.innerHTML = hTable(); lock(t); } }
+
+/* ---------- דף וילה ---------- */
+function hVillaView(id){
+  const v = hFind(id);
+  if (!v) return hShell('list', `<div class="empty"><b>הווילה לא נמצאה</b><button class="btn" data-a="hgo" data-h="hiran-list">לטבלת הווילות</button></div>`);
+  const order = (UI.hOrder && UI.hOrder.includes(id)) ? UI.hOrder : S.hv.slice().sort((a,b) => numCmp(a.num, b.num)).map(x => x.id);
+  const ix = order.indexOf(id), prev = order[ix - 1], next = order[ix + 1];
+  const f = (k, label, o={}) => `<div ${o.full ? 'style="grid-column:1/-1"' : ''}><label class="f">${label}</label>${o.ta ? `<textarea class="in" rows="3" data-hf="${k}" placeholder="${esc(o.ph||'')}">${esc(v[k]||'')}</textarea>` : `<input class="in" type="${o.type||'text'}" data-hf="${k}" value="${esc(v[k]||'')}" placeholder="${esc(o.ph||'')}" ${o.list ? `list="${o.list}"` : ''}>`}</div>`;
+  const reps = (v.reports||[]).slice().sort((a,b) => String(b.date).localeCompare(String(a.date)) || (b.at||0) - (a.at||0));
+  const tasks = (v.tasks||[]).slice(), open = tasks.filter(t => !t.done).sort((a,b) => String(a.deadline||'9999').localeCompare(String(b.deadline||'9999')) || H_PRI.indexOf(b.priority) - H_PRI.indexOf(a.priority)), done = tasks.filter(t => t.done).sort((a,b) => (b.doneAt||0) - (a.doneAt||0));
+  const docs = v.docs || [], notes = (v.notes||[]).slice().sort((a,b) => (b.at||0) - (a.at||0)), log = (v.log||[]).slice().sort((a,b) => b.at - a.at);
+  const priChip = p => `<span class="chip ${p === 'דחופה' ? 'red' : p === 'גבוהה' ? 'amber' : ''}">${esc(p || 'רגילה')}</span>`;
+  const engs = hEngineers();
+  return hShell('list', `
+  <datalist id="hEngList">${engs.map(e => `<option value="${esc(e)}">`).join('')}</datalist>
+  <datalist id="hRoleList">${H_ROLES.map(r => `<option value="${esc(r)}">`).join('')}</datalist>
+  <div class="row" style="margin-bottom:6px"><button class="btn link" data-a="hgo" data-h="hiran-list">→ לטבלת הווילות</button><span style="flex:1"></span>
+    <button class="btn sm" data-a="hvopen" data-id="${esc(prev||'')}" ${prev ? '' : 'disabled'} title="הווילה הקודמת">→ הקודמת</button>
+    <span class="muted sm">${ix + 1} / ${order.length}</span>
+    <button class="btn sm" data-a="hvopen" data-id="${esc(next||'')}" ${next ? '' : 'disabled'} title="הווילה הבאה">הבאה ←</button></div>
+  <div class="ptop"><div style="flex:1;min-width:220px"><h1>${esc(hName(v))}${v.plot ? ` <span class="muted" style="font-size:18px;font-weight:600">· מגרש ${esc(v.plot)}</span>` : ''}</h1>
+      <div class="muted">${esc([v.client, v.engineer ? 'מהנדס: ' + v.engineer : ''].filter(Boolean).join(' · ')) || '&nbsp;'}</div></div>
+    <div class="seg hstseg edit-only">${H_ST.map(([k, l]) => `<button class="${hSt(v) === k ? 'on st-' + k : ''}" data-a="hvst" data-v="${k}">${l}</button>`).join('')}</div>
+    <button class="btn link edit-only" style="color:var(--red)" data-a="hvdel">מחק וילה</button></div>
+  <div class="box"><h2>שלב תכנון</h2>
+    <div class="hstages">${H_STAGES.map((s, i) => `<button class="${(+v.stage||0) === i ? 'cur' : (+v.stage||0) > i ? 'past' : ''}" data-a="hvstage" data-i="${i}"><span>${i+1}</span>${esc(s)}</button>`).join('')}</div></div>
+  <div class="pgrid"><div>
+    <div class="box"><h2>פרטים כלליים</h2><div class="g2">
+      ${f('num', 'מספר וילה')}${f('plot', 'מספר מגרש')}
+      ${f('client', 'שם הלקוח')}${f('engineer', 'מהנדס אחראי', {list:'hEngList'})}
+      ${f('deadline', 'יעד סיום (לא חובה)', {type:'date'})}<div></div>
+      ${f('desc', 'תיאור הפרויקט', {ta:true, full:true, ph:'גודל, מספר קומות, ממ״ד, מרתף, דגשים…'})}</div></div>
+    <div class="box"><h2>משימות <span class="muted">${open.length}</span></h2>
+      <form class="htaskadd edit-only" data-f="htask"><input class="in" name="title" placeholder="משימה חדשה…" required>
+        <input class="in" type="date" name="deadline" title="תאריך יעד"><input class="in" name="assignee" placeholder="אחראי" list="hEngList">
+        <select class="in" name="priority">${H_PRI.map(p => `<option ${p === 'רגילה' ? 'selected' : ''}>${p}</option>`).join('')}</select><button class="btn primary">הוסף</button></form>
+      ${open.map(t => { const lt = t.deadline && daysTo(t.deadline) < 0; return `<div class="task ${lt ? 'late' : ''}"><input type="checkbox" data-htdone="${esc(t.id)}" title="סמן כבוצע">
+        <span class="t">${esc(t.title)}${t.assignee ? `<span class="muted sm"> · ${esc(t.assignee)}</span>` : ''}</span>${priChip(t.priority)}
+        <input class="in date" type="date" data-htdate="${esc(t.id)}" value="${esc(t.deadline||'')}" title="תאריך יעד">
+        <button class="icon edit-only" data-a="htdel" data-tid="${esc(t.id)}" title="מחק">${TRASH}</button></div>`; }).join('') || '<div class="muted sm">אין משימות פתוחות.</div>'}
+      ${done.length ? `<details class="arch"><summary>משימות שבוצעו (${done.length})</summary>${done.map(t => `<div class="task"><input type="checkbox" checked data-htdone="${esc(t.id)}" title="החזר למשימות הפתוחות"><span class="t">${esc(t.title)}</span><span class="muted sm">${t.doneAt ? fmtTs(t.doneAt) : ''}</span><button class="icon edit-only" data-a="htdel" data-tid="${esc(t.id)}" title="מחק">${TRASH}</button></div>`).join('')}</details>` : ''}</div>
+    <div class="box"><h2>דוח סטטוס <span class="muted">${reps.length}</span></h2>
+      <form class="edit-only" data-f="hrep" style="margin-bottom:${reps.length ? 14 : 0}px"><div class="row" style="margin-bottom:8px"><label class="f" style="margin:0">תאריך</label><input class="in" type="date" name="date" value="${today()}" required style="width:170px"></div>
+        <textarea class="in" name="text" rows="3" placeholder="מצב הווילה, מה התקדם, מה מעכב…" required></textarea><button class="btn primary" style="margin-top:8px">שמור דוח</button></form>
+      ${reps.map((r, i) => `<div class="report ${i ? 'old' : ''}"><div class="rh"><b>${fmtD(r.date, {weekday:'short', day:'numeric', month:'numeric', year:'numeric'})}</b>${i === 0 ? '<span class="chip teal">עדכני</span>' : ''}${r.by ? `<span class="muted sm">· ${esc(r.by.split('@')[0])}</span>` : ''}<span style="flex:1"></span><button class="icon edit-only" data-a="hrepdel" data-rid="${esc(r.id)}" title="מחק">${TRASH}</button></div><div class="rt">${esc(r.text)}</div></div>`).join('')}</div>
+  </div><div>
+    <div class="box"><h2>אנשי קשר <span class="muted">${(v.contacts||[]).length}</span></h2>
+      ${(v.contacts||[]).map(c => `<div class="hcont"><span class="chip">${esc(c.role||'')}</span><b>${esc(c.name||'')}</b>${c.phone ? `<a href="tel:${esc(c.phone)}" class="sm" dir="ltr">${esc(c.phone)}</a>` : ''}${c.email ? `<a href="mailto:${esc(c.email)}" class="sm muted" dir="ltr">${esc(c.email)}</a>` : ''}<span style="flex:1"></span><button class="icon edit-only" data-a="hcedit" data-cid="${esc(c.id)}" title="עריכה">${PENCIL}</button><button class="icon edit-only" data-a="hcdel" data-cid="${esc(c.id)}" title="הסר">${TRASH}</button></div>`).join('') || '<div class="muted sm">אין אנשי קשר.</div>'}
+      <form class="hcadd edit-only" data-f="hcont"><input class="in" name="role" list="hRoleList" placeholder="תפקיד" required><input class="in" name="name" placeholder="שם" required><input class="in" type="tel" name="phone" placeholder="טלפון"><input class="in" type="email" name="email" placeholder="אימייל"><button class="btn sm">+ הוסף</button></form></div>
+    <div class="box"><h2>מסמכים <span class="muted">${docs.length}</span></h2>
+      ${H_DOCCAT.filter(c => docs.some(d => (d.cat||'אחר') === c)).map(c => `<div class="hdcat">${esc(c)}</div>${docs.filter(d => (d.cat||'אחר') === c).map(d => `<div class="doc"><span class="ic">PDF</span><button class="nm" data-a="hdview" data-did="${esc(d.id)}" title="תצוגה מקדימה בלשונית חדשה">${esc(d.name)}</button><span class="muted sm">${fmtTs(d.at)}${d.size ? ' · ' + fmtSize(d.size) : ''}</span>
+        <select class="in hdcatsel edit-only" data-hdcat="${esc(d.id)}" title="העבר לתיקייה">${H_DOCCAT.map(x => `<option ${x === (d.cat||'אחר') ? 'selected' : ''}>${x}</option>`).join('')}</select>
+        <button class="icon" style="color:var(--blue)" data-a="hddl" data-did="${esc(d.id)}" title="הורדה">⬇</button><button class="icon edit-only" data-a="hddel" data-did="${esc(d.id)}" title="מחק">${TRASH}</button></div>`).join('')}`).join('') || '<div class="muted sm">אין מסמכים.</div>'}
+      ${S.mode === 'cloud' ? `<div class="row edit-only" style="margin-top:10px"><select class="in" id="hDocCat" style="width:auto">${H_DOCCAT.map(c => `<option>${c}</option>`).join('')}</select><button class="btn" data-a="hdup">+ העלאת PDF</button><span class="muted sm">עד 25MB לקובץ</span></div>` : '<div class="hint">העלאת קבצים תפעל אחרי חיבור המערכת ל-Firebase.</div>'}</div>
+    <div class="box"><h2>הערות פנימיות</h2>
+      <form class="edit-only" data-f="hnote" style="margin-bottom:${notes.length ? 10 : 0}px"><textarea class="in" name="text" rows="2" placeholder="הערה חשובה, מידע פנימי…" required></textarea><label class="row sm" style="gap:6px;margin-top:6px"><input type="checkbox" name="pin"> הערה חשובה (מוצמדת למעלה)</label><button class="btn sm" style="margin-top:6px">הוסף הערה</button></form>
+      ${notes.sort((a,b) => (b.pin?1:0) - (a.pin?1:0)).map(n => `<div class="hnote ${n.pin ? 'pin' : ''}"><div class="rh">${n.pin ? '<span class="chip amber">חשוב</span>' : ''}<span class="muted sm">${fmtTs(n.at)}${n.by ? ' · ' + esc(n.by.split('@')[0]) : ''}</span><span style="flex:1"></span><button class="icon edit-only" data-a="hnpin" data-nid="${esc(n.id)}" title="${n.pin ? 'בטל הצמדה' : 'סמן כחשוב'}">📌</button><button class="icon edit-only" data-a="hndel" data-nid="${esc(n.id)}" title="מחק">${TRASH}</button></div><div class="rt">${esc(n.text)}</div></div>`).join('')}</div>
+    <div class="box"><h2>היסטוריית פעילות <span class="muted">${log.length}</span></h2>
+      <div class="hlog">${log.map(l => `<div><span class="muted sm">${new Date(l.at).toLocaleString('he-IL', {day:'numeric', month:'numeric', year:'2-digit', hour:'2-digit', minute:'2-digit'})}</span> ${esc(l.t)}${l.by ? `<span class="muted sm"> · ${esc(l.by.split('@')[0])}</span>` : ''}</div>`).join('') || '<div class="muted sm">אין פעילות עדיין.</div>'}</div></div>
+  </div></div>`);
+}
+
+/* ---------- יצירה ---------- */
+function hNewVilla(data){
+  const id = Store.newId('hiranVillas');
+  const v = Object.assign({num:'', plot:'', client:'', engineer:'', desc:'', deadline:'', stage:0, status:'notstarted', contacts:[], reports:[], tasks:[], docs:[], notes:[], createdAt:Date.now(), updatedAt:Date.now(), by:hBy()}, data);
+  v.log = [{at:Date.now(), by:hBy(), t:'הווילה נוצרה'}];
+  Store.set('hiranVillas', id, v);
+  return id;
+}
+async function hUpload(files, vid, cat){
+  const v = hFind(vid); if (!v || S.mode !== 'cloud') return;
+  const pdfs = [...files].filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+  if (!pdfs.length){ toast('אפשר להעלות קבצי PDF בלבד.'); return; }
+  const added = [];
+  for (const f of pdfs){
+    if (f.size > 25*1048576){ toast(`${f.name} גדול מ-25MB`); continue; }
+    try { const fid = await storeFile(new Uint8Array(await f.arrayBuffer()), f.name, {hiranVilla:vid}, `מעלה את ${f.name}`); added.push({id:fid, fid, name:f.name, size:f.size, at:Date.now(), cat, by:hBy()}); }
+    catch(e){ console.error(e); toast(`ההעלאה של ${f.name} נכשלה`); }
+  }
+  if (added.length){ const cur = hFind(vid) || v; await hUpd(cur, {docs:(cur.docs||[]).concat(added)}, added.length > 1 ? `הועלו ${added.length} מסמכים (${cat})` : `הועלה מסמך: ${added[0].name} (${cat})`); toast(added.length > 1 ? `${added.length} מסמכים הועלו` : 'המסמך הועלה'); }
+}
+async function hExportXlsx(){
+  const list = hFiltered(); if (!list.length){ toast('אין וילות לייצוא'); return; }
+  try {
+    if (!window.XLSX) await loadScript(XLSX_URL);
+    const D = s => s ? parseD(s) : '';
+    const head = ['וילה','מגרש','לקוח','מהנדס','שלב תכנון','סטטוס','יעד הבא','משימות פתוחות','משימות באיחור','דוח סטטוס אחרון','תאריך הדוח','עדכון אחרון'];
+    const rows = list.map(v => { const r = (v.reports||[]).slice().sort((a,b) => String(b.date).localeCompare(String(a.date)))[0];
+      return [v.num||'', v.plot||'', v.client||'', v.engineer||'', `${(+v.stage||0)+1}. ${H_STAGES[+v.stage||0]}`, H_STL[hSt(v)], D(hNext(v)), hOpenT(v).length, hLateT(v).length, r ? r.text : '', r ? D(r.date) : '', hLastUpd(v) ? new Date(hLastUpd(v)) : '']; });
+    const ws = XLSX.utils.aoa_to_sheet([head].concat(rows), {cellDates:true, dateNF:'dd/mm/yyyy'});
+    ws['!cols'] = [8,8,22,18,22,12,12,10,10,50,12,12].map(w => ({wch:w}));
+    ws['!autofilter'] = {ref: XLSX.utils.encode_range({s:{r:0, c:0}, e:{r:rows.length, c:head.length - 1}})};
+    for (let r = 1; r <= rows.length; r++) [6,10,11].forEach(c => { const cell = ws[XLSX.utils.encode_cell({r, c})]; if (cell && cell.t === 'd') cell.z = 'dd/mm/yyyy'; });
+    const wb = XLSX.utils.book_new(); wb.Workbook = {Views:[{RTL:true}]};
+    XLSX.utils.book_append_sheet(wb, ws, 'וילות חירן');
+    XLSX.writeFile(wb, `פרויקט חירן - וילות - ${fmtD(today()).replace(/\./g, '-')}.xlsx`, {cellDates:true});
+    toast(`קובץ אקסל עם ${list.length} וילות הורד`);
+  } catch(e){ console.error(e); toast('הייצוא לאקסל נכשל'); }
+}
+const hCurV = () => { const r = route(); return r.hv ? hFind(r.hv) : null; };
+const hSelList = () => [...(UI.hSel || [])].map(hFind).filter(Boolean);
+
+const HA = {
+  hiran: () => { closeOv(); go('hiran'); },
+  hgo: el => go(el.dataset.h),
+  hvopen: (el, e) => { if (e && e.target.closest('input,select,label,textarea,.hck')) return; if (!el.dataset.id) return; go('hv-' + el.dataset.id); },
+  hfilter: el => { hFiltered(); Object.assign(UI.hf, {q:'', st:'', stage:'', eng:'', due:'', page:0}); UI.hf[el.dataset.k] = el.dataset.v; go('hiran-list'); },
+  hsearchall: () => { hFiltered(); Object.assign(UI.hf, {q:($('#hDashQ')||{}).value || '', st:'', stage:'', eng:'', due:'', page:0}); go('hiran-list'); },
+  hfclear: () => { Object.assign(UI.hf, {q:'', st:'', stage:'', eng:'', due:'', page:0}); render(); },
+  hsort: el => { const k = el.dataset.k; if (UI.hf.sort === k) UI.hf.dir *= -1; else { UI.hf.sort = k; UI.hf.dir = k === 'upd' ? -1 : 1; } hRefreshTable(); },
+  hpage: el => { UI.hf.page += +el.dataset.d; hRefreshTable(); window.scrollTo(0, 0); },
+  hselnone: () => { UI.hSel.clear(); hRefreshTable(); },
+  hxls: () => hExportXlsx(),
+  hrepedit: () => { const M = S.hmeta || {};
+    formOv({title:'דוח סטטוס כללי — פרויקט חירן', size:'wide', body:`<label class="f">תאריך עדכון</label><input class="in" type="date" name="date" value="${today()}" required style="width:180px;margin-bottom:10px">
+      <label class="f">מצב הפרויקט</label><textarea class="in" name="text" rows="8" required placeholder="מה התקדם, מה מעכב, החלטות, צעדים הבאים…">${esc(M.report||'')}</textarea>
+      <div class="muted sm" style="margin-top:6px">הנוסח הקודם יישמר בהיסטוריית הדוחות.</div>`, ok:'שמור דוח', onOk: fd => {
+      const text = (fd.text||'').trim(); if (!text) return;
+      const hist = (M.history||[]).slice(); if (M.report) hist.push({text:M.report, date:M.reportDate||'', by:M.reportBy||'', at:M.reportAt||Date.now()});
+      S.hmeta = Object.assign({}, M, {report:text, reportDate:fd.date||today(), reportBy:hBy(), reportAt:Date.now(), history:hist.slice(-100)});
+      Store.set('hiranMeta', 'main', S.hmeta); toast('דוח הסטטוס עודכן'); }}); },
+  hvnew: () => formOv({title:'וילה חדשה', body:`<div class="g2"><div><label class="f">מספר וילה</label><input class="in" name="num" required></div><div><label class="f">מספר מגרש</label><input class="in" name="plot"></div>
+      <div><label class="f">שם הלקוח</label><input class="in" name="client"></div><div><label class="f">מהנדס אחראי</label><input class="in" name="engineer" list="hEngOv"></div></div>
+      <datalist id="hEngOv">${hEngineers().map(e => `<option value="${esc(e)}">`).join('')}</datalist>`, ok:'צור וילה', onOk: fd => {
+      const num = (fd.num||'').trim(); if (!num) return;
+      const ex = S.hv.find(v => normName(v.num) === normName(num)); if (ex){ toast(`וילה ${num} כבר קיימת`); go('hv-' + ex.id); return; }
+      const id = hNewVilla({num, plot:(fd.plot||'').trim(), client:(fd.client||'').trim(), engineer:(fd.engineer||'').trim()}); setTimeout(() => go('hv-' + id), 50); }}),
+  hvbulknew: () => formOv({title:'יצירה מרובה של וילות', body:`<p class="muted sm" style="margin-top:0">יוצר וילות ממוספרות ברצף. מספרים שכבר קיימים מדולגים.</p>
+      <div class="g2"><div><label class="f">ממספר</label><input class="in" type="number" name="from" value="${S.hv.length ? '' : 1}" min="1" required></div><div><label class="f">עד מספר</label><input class="in" type="number" name="to" value="${S.hv.length ? '' : H_TARGET}" min="1" required></div>
+      <div><label class="f">מספר מגרש זהה למספר הווילה?</label><select class="in" name="plotsame"><option value="">לא — אמלא אחר כך</option><option value="1">כן</option></select></div><div><label class="f">מהנדס אחראי (לא חובה)</label><input class="in" name="engineer"></div></div>`, ok:'צור וילות', onOk: async fd => {
+      const a = Math.floor(+fd.from), b = Math.floor(+fd.to); if (!(a > 0 && b >= a)) { toast('טווח לא תקין'); return; }
+      if (b - a + 1 > 1000){ toast('אפשר ליצור עד 1000 וילות בבת אחת'); return; }
+      const have = new Set(S.hv.map(v => normName(v.num))); let n = 0;
+      for (let i = a; i <= b; i++){ if (have.has(String(i))) continue; hNewVilla({num:String(i), plot: fd.plotsame ? String(i) : '', engineer:(fd.engineer||'').trim()}); n++; if (n % 50 === 0){ toast(`נוצרו ${n} וילות…`); await new Promise(r => setTimeout(r, 30)); } }
+      toast(n ? `נוצרו ${n} וילות` : 'כל המספרים בטווח כבר קיימים'); go('hiran-list'); }}),
+  hbulkeng: () => { const L = hSelList(); if (!L.length) return;
+    formOv({title:`שיוך מהנדס ל-${L.length} וילות`, body:`<label class="f">מהנדס אחראי</label><input class="in" name="engineer" list="hEngOv2" required><datalist id="hEngOv2">${hEngineers().map(e => `<option value="${esc(e)}">`).join('')}</datalist>`, ok:'שייך', onOk: fd => {
+      const e = (fd.engineer||'').trim(); L.forEach(v => hUpd(v, {engineer:e}, `שויך מהנדס: ${e}`)); toast(`${L.length} וילות עודכנו`); hRefreshTable(); }}); },
+  hbulktask: () => { const L = hSelList(); if (!L.length) return;
+    formOv({title:`משימה חדשה ל-${L.length} וילות`, body:`<label class="f">משימה</label><input class="in" name="title" required><div class="g2" style="margin-top:8px"><div><label class="f">תאריך יעד</label><input class="in" type="date" name="deadline"></div><div><label class="f">אחראי</label><input class="in" name="assignee"></div>
+      <div><label class="f">עדיפות</label><select class="in" name="priority">${H_PRI.map(p => `<option ${p === 'רגילה' ? 'selected' : ''}>${p}</option>`).join('')}</select></div></div>`, ok:'הוסף', onOk: fd => {
+      const t = (fd.title||'').trim(); if (!t) return;
+      L.forEach(v => hUpd(v, {tasks:(v.tasks||[]).concat({id:rid(), title:t, deadline:fd.deadline||'', assignee:(fd.assignee||'').trim(), priority:fd.priority||'רגילה', done:false, at:Date.now()})}, `נוספה משימה: ${t}`)); toast(`המשימה נוספה ל-${L.length} וילות`); hRefreshTable(); }}); },
+  hbulkdel: () => { const L = hSelList(); if (!L.length) return;
+    confirmOv(`למחוק ${L.length} וילות, כולל המשימות, הדוחות וההערות שלהן? אי אפשר לבטל.`, () => { L.forEach(v => { (v.docs||[]).forEach(d => deleteFile(d.fid)); Store.remove('hiranVillas', v.id); }); UI.hSel.clear(); toast(`${L.length} וילות נמחקו`); }); },
+  hvst: el => { const v = hCurV(); if (!v || hSt(v) === el.dataset.v) return; hUpd(v, {status:el.dataset.v}, `סטטוס: ${H_STL[el.dataset.v]}`); render(); },
+  hvstage: el => { const v = hCurV(); if (!v || S.ro) return; const i = +el.dataset.i; if ((+v.stage||0) === i) return; const patch = {stage:i}; if (hSt(v) === 'notstarted') patch.status = 'active'; hUpd(v, patch, `שלב תכנון: ${i+1}. ${H_STAGES[i]}`); render(); },
+  hvdel: () => { const v = hCurV(); if (!v) return; confirmOv(`למחוק את ${hName(v)} וכל המידע שלה? אי אפשר לבטל.`, () => { (v.docs||[]).forEach(d => deleteFile(d.fid)); Store.remove('hiranVillas', v.id); go('hiran-list'); }); },
+  htdel: el => { const v = hCurV(); if (!v) return; const t = (v.tasks||[]).find(x => x.id === el.dataset.tid); if (t) confirmOv(`למחוק את המשימה "${t.title}"?`, () => hUpd(v, {tasks:v.tasks.filter(x => x.id !== t.id)}, `נמחקה משימה: ${t.title}`)); },
+  hrepdel: el => { const v = hCurV(); if (!v) return; confirmOv('למחוק את דוח הסטטוס?', () => hUpd(v, {reports:(v.reports||[]).filter(r => r.id !== el.dataset.rid)}, 'נמחק דוח סטטוס')); },
+  hcdel: el => { const v = hCurV(); if (!v) return; const c = (v.contacts||[]).find(x => x.id === el.dataset.cid); if (c) confirmOv(`להסיר את ${c.name || 'איש הקשר'}?`, () => hUpd(v, {contacts:v.contacts.filter(x => x.id !== c.id)}, `הוסר איש קשר: ${c.name}`)); },
+  hcedit: el => { const v = hCurV(); if (!v) return; const c = (v.contacts||[]).find(x => x.id === el.dataset.cid); if (!c) return;
+    formOv({title:'עריכת איש קשר', body:`<div class="g2"><div><label class="f">תפקיד</label><input class="in" name="role" list="hRoleOv" value="${esc(c.role||'')}"></div><div><label class="f">שם</label><input class="in" name="name" value="${esc(c.name||'')}"></div><div><label class="f">טלפון</label><input class="in" type="tel" name="phone" value="${esc(c.phone||'')}"></div><div><label class="f">אימייל</label><input class="in" type="email" name="email" value="${esc(c.email||'')}"></div></div><datalist id="hRoleOv">${H_ROLES.map(r => `<option value="${esc(r)}">`).join('')}</datalist>`, onOk: fd => {
+      hUpd(v, {contacts:v.contacts.map(x => x.id === c.id ? Object.assign({}, x, {role:fd.role.trim(), name:fd.name.trim(), phone:fd.phone.trim(), email:fd.email.trim()}) : x)}, `עודכן איש קשר: ${fd.name.trim()}`); }}); },
+  hdup: () => { const fi = $('#hFileIn'); if (fi) fi.click(); },
+  hdview: el => { const v = hCurV(), d = v && (v.docs||[]).find(x => x.id === el.dataset.did); if (d) viewDoc(d); },
+  hddl: el => { const v = hCurV(), d = v && (v.docs||[]).find(x => x.id === el.dataset.did); if (d) viewDoc(d, true); },
+  hddel: el => { const v = hCurV(), d = v && (v.docs||[]).find(x => x.id === el.dataset.did); if (d) confirmOv(`למחוק את ${d.name}?`, () => { deleteFile(d.fid); hUpd(v, {docs:v.docs.filter(x => x.id !== d.id)}, `נמחק מסמך: ${d.name}`); }); },
+  hndel: el => { const v = hCurV(); if (!v) return; confirmOv('למחוק את ההערה?', () => hUpd(v, {notes:(v.notes||[]).filter(n => n.id !== el.dataset.nid)}, 'נמחקה הערה')); },
+  hnpin: el => { const v = hCurV(); if (!v) return; hUpd(v, {notes:(v.notes||[]).map(n => n.id === el.dataset.nid ? Object.assign({}, n, {pin:!n.pin}) : n)}); render(); }
+};
+const H_FLABEL = {num:'מספר וילה', plot:'מספר מגרש', client:'שם הלקוח', engineer:'מהנדס', deadline:'יעד סיום', desc:'תיאור הפרויקט'};
+document.addEventListener('change', e => {
+  const el = e.target, d = el.dataset || {};
+  if (d.hf){ const v = hCurV(); if (!v) return; const val = el.type === 'date' ? el.value : el.value.trim(); if ((v[d.hf]||'') === val) return;
+    if (d.hf === 'num'){ if (!val){ el.value = v.num; return; } const ex = S.hv.find(x => x.id !== v.id && normName(x.num) === normName(val)); if (ex){ toast(`וילה ${val} כבר קיימת`); el.value = v.num; return; } }
+    hUpd(v, {[d.hf]: val}, d.hf === 'desc' ? 'עודכן תיאור הפרויקט' : `${H_FLABEL[d.hf]}: ${val || '—'}`); return; }
+  if (d.hqst || d.hqstage){ const v = hFind(d.hqst || d.hqstage); if (!v) return;
+    if (d.hqst) hUpd(v, {status:el.value}, `סטטוס: ${H_STL[el.value]}`);
+    else { const i = +el.value, patch = {stage:i}; if (hSt(v) === 'notstarted') patch.status = 'active'; hUpd(v, patch, `שלב תכנון: ${i+1}. ${H_STAGES[i]}`); }
+    el.blur(); toast(`${hName(v)} עודכנה`); setTimeout(hRefreshTable, 0); return; }
+  if (d.hsel){ const s = UI.hSel; el.checked ? s.add(d.hsel) : s.delete(d.hsel); hRefreshTable(); return; }
+  if (el.hasAttribute && el.hasAttribute('data-hselall')){ const all = hFiltered(); all.forEach(v => el.checked ? UI.hSel.add(v.id) : UI.hSel.delete(v.id)); hRefreshTable(); return; }
+  if (d.hbulk){ const L = hSelList(), val = el.value; if (!L.length || val === '') return;
+    if (d.hbulk === 'status') L.forEach(v => hUpd(v, {status:val}, `סטטוס: ${H_STL[val]}`));
+    else L.forEach(v => { const patch = {stage:+val}; if (hSt(v) === 'notstarted') patch.status = 'active'; hUpd(v, patch, `שלב תכנון: ${+val+1}. ${H_STAGES[+val]}`); });
+    toast(`${L.length} וילות עודכנו`); el.blur(); setTimeout(hRefreshTable, 0); return; }
+  if (d.hfk){ UI.hf[d.hfk] = el.value; UI.hf.page = 0; el.blur(); render(); return; }
+  if (d.htdone){ const v = hCurV(); if (!v) return; const t = (v.tasks||[]).find(x => x.id === d.htdone); if (!t) return; const done = el.checked;
+    hUpd(v, {tasks:v.tasks.map(x => x.id === t.id ? Object.assign({}, x, {done, doneAt: done ? Date.now() : null}) : x)}, `${done ? 'בוצעה' : 'נפתחה מחדש'} משימה: ${t.title}`); render(); return; }
+  if (d.htdate){ const v = hCurV(); if (!v) return; const t = (v.tasks||[]).find(x => x.id === d.htdate); if (t) hUpd(v, {tasks:v.tasks.map(x => x.id === t.id ? Object.assign({}, x, {deadline:el.value}) : x)}, `יעד למשימה "${t.title}": ${el.value ? fmtD(el.value) : 'הוסר'}`); return; }
+  if (d.hdcat){ const v = hCurV(); if (!v) return; const doc = (v.docs||[]).find(x => x.id === d.hdcat); if (doc) hUpd(v, {docs:v.docs.map(x => x.id === doc.id ? Object.assign({}, x, {cat:el.value}) : x)}, `המסמך ${doc.name} הועבר ל"${el.value}"`); el.blur(); render(); return; }
+  if (el.id === 'hFileIn'){ const v = hCurV(); if (v) hUpload([...el.files], v.id, ($('#hDocCat')||{}).value || 'אחר'); el.value = ''; return; }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'hQ'){ UI.hf.q = e.target.value; UI.hf.page = 0; hRefreshTable(); }
+  if (e.target.id === 'hDashQ'){ const r = $('#hDashRes'); if (r) r.innerHTML = hDashRes(e.target.value); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'hDashQ'){ e.preventDefault(); HA.hsearchall(); } });
+document.addEventListener('submit', e => {
+  const f = e.target, k = f.dataset && f.dataset.f; if (!k || !/^h(task|rep|cont|note)$/.test(k)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const v = hCurV(); if (!v) return; const fd = Object.fromEntries(new FormData(f));
+  if (k === 'htask'){ const title = (fd.title||'').trim(); if (!title) return; hUpd(v, {tasks:(v.tasks||[]).concat({id:rid(), title, deadline:fd.deadline||'', assignee:(fd.assignee||'').trim(), priority:fd.priority||'רגילה', done:false, at:Date.now(), by:hBy()})}, `נוספה משימה: ${title}`); }
+  if (k === 'hrep'){ const text = (fd.text||'').trim(); if (!text) return; hUpd(v, {reports:(v.reports||[]).concat({id:rid(), date:fd.date||today(), text, by:hBy(), at:Date.now()})}, `דוח סטטוס חדש (${fmtD(fd.date||today())})`); }
+  if (k === 'hcont'){ const c = {id:rid(), role:(fd.role||'').trim(), name:(fd.name||'').trim(), phone:(fd.phone||'').trim(), email:(fd.email||'').trim()}; if (!c.name) return; hUpd(v, {contacts:(v.contacts||[]).concat(c)}, `נוסף איש קשר: ${c.name} (${c.role})`); }
+  if (k === 'hnote'){ const text = (fd.text||'').trim(); if (!text) return; hUpd(v, {notes:(v.notes||[]).concat({id:rid(), text, pin:!!fd.pin, by:hBy(), at:Date.now()})}, 'נוספה הערה'); }
+  if (document.activeElement) document.activeElement.blur();
+  render();
+}, true);
+function hHomeCard(){
+  const V = S.hv, act = V.filter(v => hSt(v) === 'active').length, late = V.filter(hLate).length, done = V.filter(v => hSt(v) === 'done').length;
+  const x = V.reduce((a, v) => a + hProg(v), 0) / H_TARGET * 100, prog = x > 0 && x < 10 ? Math.round(x * 10) / 10 : Math.round(x);
+  return `<button class="hrhome" data-a="hiran"><span class="hrb-ic">🏘</span><span class="hrh-t"><b>פרויקט חירן</b><span>סביבת עבודה נפרדת · ${H_TARGET} וילות</span></span>
+    <span class="hrh-k"><b>${V.length}</b>וילות במערכת</span><span class="hrh-k"><b>${act}</b>פעילות</span><span class="hrh-k"><b>${done}</b>הושלמו</span><span class="hrh-k ${late ? 'red' : ''}"><b>${late}</b>באיחור</span>
+    <span class="hrh-k"><b>${prog}%</b>התקדמות</span><span class="hrh-go">כניסה ←</span></button>`;
+}
+
+Object.assign(A, HA);
+['hiran','hgo','hvopen','hfilter','hsearchall','hfclear','hsort','hpage','hxls','hdview','hddl','hselnone'].forEach(k => READONLY_OK.add(k));
 /* חיפוש פרויקטים לפי שם */
 function searchHits(q){
   q = normName(q); if (!q) return [];
