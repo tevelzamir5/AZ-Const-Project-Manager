@@ -113,7 +113,24 @@ main{max-width:1440px;margin:0 auto;padding:22px 20px 80px}
 /* ===== פרויקט חירן ===== */
 :root{--teal:#0f6b7d;--teal-dark:#0b5262;--teal-deep:#072f38;--teal-soft:#e2f1f4;--teal-soft2:#c6e2e8;--teal-text:#0f6b7d;--teal-ink:#fff;--teal-ink2:rgba(255,255,255,.74);--teal-glass:rgba(255,255,255,.13);--teal-line:rgba(255,255,255,.07)}
 .chip.teal{background:var(--teal-soft);color:var(--teal-text)}
-body.hr{background:linear-gradient(180deg,var(--teal-soft) 0,var(--bg) 420px) no-repeat,var(--bg)}
+body.hr{background:
+    radial-gradient(1100px 520px at 88% -10%,rgba(255,255,255,.14),transparent 60%),
+    linear-gradient(var(--teal-line) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,var(--teal-line) 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(160deg,var(--teal) 0%,var(--teal-dark) 55%,var(--teal-deep) 120%);background-attachment:fixed;min-height:100vh}
+body.hr header{background:color-mix(in srgb,var(--teal-deep) 82%,#000);border-bottom-color:var(--teal-glass)}
+body.hr .hrhero{background:none;box-shadow:none;border-radius:0;padding-top:20px;padding-bottom:10px;margin-bottom:8px}
+body.hr .hrhero::after{display:none}
+body.hr main{color:var(--teal-ink)}
+body.hr main :is(.box,.tbl,.htools,.tblwrap,.empty,.hbulk){color:var(--ink)}
+body.hr main .muted{color:var(--teal-ink2)}
+body.hr main :is(.box,.tbl,.htools,.empty) .muted{color:var(--muted)}
+body.hr main .btn.link{color:var(--teal-ink)}
+body.hr main :is(.box,.htools,.empty) .btn.link{color:var(--teal-text)}
+body.hr main .ptop .btn.link{background:#fff;color:var(--red)!important;border-radius:8px;padding:7px 12px}
+body.hr main .ptop h1{color:var(--teal-ink)}
+body.hr main .empty{background:#fff;border-radius:16px}
+body.hr .banner{margin-top:10px}
 body.hr .tabsbar{display:none}
 body.hr header{border-bottom-color:var(--teal)}
 body.hr main{padding-top:0}
@@ -194,8 +211,8 @@ body.hr .tbl{border-radius:14px}
 /* טבלה ודף וילה */
 .htools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .htools #hQ{flex:1 1 240px;max-width:340px}.htools select.in{width:auto;padding:7px 10px;font-size:14px}
-.hbulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--teal);color:var(--teal-ink);border-radius:12px;padding:8px 12px;margin-bottom:8px;position:sticky;top:6px;z-index:6;box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
-.hbulk select.in{width:auto;padding:6px 8px;font-size:13.5px}.hbulk .hbx{background:var(--teal-glass);color:var(--teal-ink);border-color:transparent}
+.hbulk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;color:var(--ink);border:2px solid var(--teal-soft2);border-radius:12px;padding:8px 12px;margin-bottom:8px;position:sticky;top:6px;z-index:6;box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
+.hbulk select.in{width:auto;padding:6px 8px;font-size:13.5px}.hbulk .hbx{background:var(--teal-soft);color:var(--teal-text);border-color:transparent}
 .htbl .hqs{padding:3px 6px;height:30px;font-size:13px}.htbl td{padding-top:6px;padding-bottom:6px}
 .tblwrap{overflow-x:auto;border-radius:14px}
 .htbl td{padding:8px 10px}.htbl th{padding:10px 10px}
