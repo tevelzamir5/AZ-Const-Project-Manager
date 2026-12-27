@@ -626,6 +626,7 @@ const AUTO_TASKS = {1:'השלמת תכנון מקדים', 2:'השלמת חישו
 const addDays = (d, n) => { const x = parseD(d); x.setDate(x.getDate() + n); return ymd(x); };
 // מחזיר רשימת משימות מעודכנת (או null אם אין שינוי). entering = הפרויקט נכנס עכשיו לשלב
 function autoTasksFor(p, stage, since, entering){
+  return null; // משימות אוטומטיות בוטלו
   if (isInsp(p) || !AUTO_TASK_KINDS.includes(p.kind)) return null;
   const tasks = (p.subtasks||[]).map(t => Object.assign({}, t)); let changed = false;
   if (entering) tasks.forEach(t => { if (t.auto && +t.auto.slice(1) < stage && !t.done){ t.done = true; t.doneAt = Date.now(); changed = true; } });
@@ -791,11 +792,11 @@ function migrate(){
   });
   // משימה אוטומטית לשלב הנוכחי בבתים פרטיים ווילות (גם לפרויקטים קיימים)
   S.projects.forEach(p => {
-    if (p.done || isInsp(p) || !p.stageSince) return;
-    const k = p.id + ':' + (p.stage||0) + ':' + p.kind; if (UI.autoT[k]) return;
-    const t = autoTasksFor(p, p.stage||0, stageSince(p), false);
-    UI.autoT[k] = true;
-    if (t) Store.update('projects', p.id, {subtasks:t, updatedAt:Date.now()});
+    if (isInsp(p)) return;
+    // ניקוי חד-פעמי של משימות שנוצרו אוטומטית בעבר
+    if (S.ro || UI.autoT[p.id] || !(p.subtasks||[]).some(t => t.auto)) return;
+    UI.autoT[p.id] = true;
+    Store.update('projects', p.id, {subtasks:(p.subtasks||[]).filter(t => !t.auto), updatedAt:Date.now()});
   });
 }
 function showLogin(){
@@ -1108,7 +1109,7 @@ function projectView(id){
           <div><label class="f">רמת דחיפות</label><select class="in" data-pf="urgency"><option value="">— לא נקבעה —</option>${URG.map(x => `<option ${p.urgency===x?'selected':''}>${x}</option>`).join('')}</select></div>
           <div><label class="f">תאריך פתיחה</label>${inp('startDate', projStart(p), {type:'date'})}</div>
           <div><label class="f">תאריך יעד לפרויקט ${p.done ? '' : dueChip(p.deadline)}</label><div class="row" style="gap:6px;flex-wrap:nowrap">${inp('deadline', p.deadline, {type:'date'})}${p.deadline ? `<button type="button" class="btn sm edit-only" data-a="clrdeadline" title="הסר תאריך יעד">✕</button>` : ''}</div></div>
-          ${autoT ? `<div><label class="f">תחילת השלב הנוכחי <span class="muted sm">(למשימה האוטומטית)</span></label>${inp('stageSince', stageSince(p), {type:'date'})}</div>` : ''}
+          ${false ? `<div><label class="f">תחילת השלב הנוכחי <span class="muted sm">(למשימה האוטומטית)</span></label>${inp('stageSince', stageSince(p), {type:'date'})}</div>` : ''}
         </div></div>`; })()}
       <div class="box"><h2>כספים</h2>
         <div class="g2"><div><label class="f">סכום החוזה (₪)</label>${inp('contractAmount', p.contractAmount, {type:'number', ph:'0'})}</div>
