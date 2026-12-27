@@ -639,21 +639,21 @@ function autoTasksFor(p, stage, since, entering){
 }
 const stageSince = p => p.stageSince || ymd(new Date(p.updatedAt || p.createdAt || Date.now()));
 function stageDue(p){
+  return null; // יעדי שלב אוטומטיים בוטלו — יעד ודחיפות נקבעים ידנית בלבד
   const n = STAGE_DAYS[p.stage||0]; if (!n || isInsp(p) || p.done) return null;
   const d = parseD(stageSince(p)); d.setDate(d.getDate() + n);
   return {date: ymd(d), days: n, stage: STAGES[p.stage||0].tab};
 }
 // דחיפות אוטומטית: 1) לפי יעד השלב הנוכחי  2) בווילה — לפי יעד הפרויקט.  אפשר לקבוע ידנית במקום החישוב.
 function autoUrg(p){
+  return null; // דחיפות אוטומטית בוטלה
   const sd = stageDue(p);
   if (sd){ const left = daysTo(sd.date), f = left / sd.days; return {lvl: left <= 0 ? 3 : f <= 0.25 ? 2 : f <= 0.5 ? 1 : 0, auto:'stage', due:sd, left}; }
   if (isVilla(p) && p.deadline){ const d = daysTo(p.deadline); return {lvl: d <= 14 ? 3 : d <= 30 ? 2 : d <= 60 ? 1 : 0, auto:'villa', left:d}; }
   return null;
 }
 function urgencyOf(p){
-  const a = autoUrg(p), i = URG.indexOf(p.urgency);
-  if (a && !(i >= 0 && (p.urgencyManual || (a.auto === 'villa' && p.urgencyManual !== false)))) return a;
-  return {lvl: i, auto:false, manual: !!a};
+  return {lvl: URG.indexOf(p.urgency), auto:false, manual:false};
 }
 function urgChip(p){
   const u = urgencyOf(p);
@@ -784,6 +784,10 @@ function migrate(){
     if (isInsp(p) || UI.migrated[p.id]) return;
     if (p.wf !== WF){ UI.migrated[p.id] = true; const st = p.stage || 0; Store.update('projects', p.id, {stage: st >= 3 ? st + 1 : st, wf: WF, stageSince: p.stageSince || today()}); return; }
     if (!p.stageSince && !p.done){ UI.migrated[p.id] = true; Store.update('projects', p.id, {stageSince: today()}); return; }
+    if (!p.manualDue){ UI.migrated[p.id] = true; // ניקוי יעדים שנקבעו אוטומטית (וילה: 3 חודשים מתאריך הפתיחה) — ערכים ידניים נשמרים
+      const patch = {manualDue: 1, urgencyManual: null};
+      if (isVilla(p) && p.deadline && (p.deadline === addMonths(projStart(p), VILLA_MONTHS) || p.deadline === addMonths(ymd(new Date(p.createdAt || Date.now())), VILLA_MONTHS))) patch.deadline = '';
+      Store.update('projects', p.id, patch); return; }
   });
   // משימה אוטומטית לשלב הנוכחי בבתים פרטיים ווילות (גם לפרויקטים קיימים)
   S.projects.forEach(p => {
@@ -1096,23 +1100,16 @@ function projectView(id){
       </div>
     </div>
     <div>
-      ${(() => { const u = urgencyOf(p), a = autoUrg(p), sd = stageDue(p), villa = isVilla(p), lim = addMonths(projStart(p), VILLA_MONTHS), over = villa && p.deadline && p.deadline > lim;
+      ${(() => { const autoT = !isInsp(p) && !p.done && AUTO_TASK_KINDS.includes(p.kind) && STAGE_DAYS[p.stage||0];
         return `<div class="box"><h2>סיווג ודחיפות ${p.done ? '' : urgChip(p)}</h2>
         <div class="g2">
           <div><label class="f">סוג הפרויקט</label><select class="in" data-pf="kind"><option value="">— בחר —</option>${KINDS.map(k => `<option ${p.kind===k?'selected':''}>${k}</option>`).join('')}</select>
             ${p.kind === 'אחר' ? `<div style="margin-top:6px">${inp('kindOther', p.kindOther, {ph:'כתוב את סוג הפרויקט…'})}</div>` : ''}</div>
-          <div><label class="f">רמת דחיפות</label>${a
-            ? `<select class="in" data-pf="urgency" data-auto="1"><option value="">⏱ אוטומטי — ${URG[a.lvl]}</option>${URG.map(x => `<option ${!u.auto && p.urgency===x?'selected':''} value="${x}">✋ ידני: ${x}</option>`).join('')}</select>`
-            : `<select class="in" data-pf="urgency"><option value="">— בחר —</option>${URG.map(x => `<option ${p.urgency===x?'selected':''}>${x}</option>`).join('')}</select>`}</div>
+          <div><label class="f">רמת דחיפות</label><select class="in" data-pf="urgency"><option value="">— לא נקבעה —</option>${URG.map(x => `<option ${p.urgency===x?'selected':''}>${x}</option>`).join('')}</select></div>
           <div><label class="f">תאריך פתיחה</label>${inp('startDate', projStart(p), {type:'date'})}</div>
-          <div><label class="f">תאריך יעד לפרויקט ${p.done ? '' : dueChip(p.deadline)}</label>${inp('deadline', p.deadline, {type:'date'})}</div>
-          ${sd ? `<div><label class="f">תחילת השלב הנוכחי</label>${inp('stageSince', stageSince(p), {type:'date'})}</div>
-            <div><label class="f">יעד השלב (${sd.days} יום)</label><div style="padding:8px 0">${fmtD(sd.date)} ${(() => { const n = daysTo(sd.date); return `<span class="chip ${n < 0 ? 'red' : n <= Math.ceil(sd.days/4) ? 'amber' : ''}">${n < 0 ? 'באיחור של ' + (-n) + ' ימים' : n === 0 ? 'היום' : 'עוד ' + n + ' ימים'}</span>`; })()}</div></div>` : ''}
-        </div>
-        ${sd ? `<div class="hint">דחיפות לפי יעד השלב "${esc(sd.stage)}" (${sd.days} יום מתחילת השלב): נמוכה כשנותר יותר מחצי מהזמן, בינונית עד חצי, גבוהה ברבע האחרון, דחופה ביום היעד ובאיחור.${!u.auto && u.manual ? ' <b>כרגע נקבעה ידנית</b> — בחר "אוטומטי" כדי לחזור לחישוב.' : ''}</div>` : ''}
-        ${villa ? `<div class="hint">וילה: יעד סטנדרטי של עד ${VILLA_MONTHS} חודשים מתחילת הפרויקט (${fmtD(projStart(p))} ← ${fmtD(lim)}). ${sd ? 'בשלבי התכנון הדחיפות נקבעת לפי יעד השלב.' : `הדחיפות האוטומטית: נמוכה מעל 60 יום, בינונית עד 60, גבוהה עד 30, דחופה עד 14 יום או באיחור${!u.auto && u.manual ? '. <b>כרגע נקבעה ידנית</b> — בחר "אוטומטי" כדי לחזור לחישוב.' : '.'}`}</div>` : ''}
-        ${over ? `<div class="chip red" style="margin-top:8px">היעד חורג מ-${VILLA_MONTHS} החודשים הסטנדרטיים לווילה</div>` : ''}
-        </div>`; })()}
+          <div><label class="f">תאריך יעד לפרויקט ${p.done ? '' : dueChip(p.deadline)}</label><div class="row" style="gap:6px;flex-wrap:nowrap">${inp('deadline', p.deadline, {type:'date'})}${p.deadline ? `<button type="button" class="btn sm edit-only" data-a="clrdeadline" title="הסר תאריך יעד">✕</button>` : ''}</div></div>
+          ${autoT ? `<div><label class="f">תחילת השלב הנוכחי <span class="muted sm">(למשימה האוטומטית)</span></label>${inp('stageSince', stageSince(p), {type:'date'})}</div>` : ''}
+        </div></div>`; })()}
       <div class="box"><h2>כספים</h2>
         <div class="g2"><div><label class="f">סכום החוזה (₪)</label>${inp('contractAmount', p.contractAmount, {type:'number', ph:'0'})}</div>
         <div><label class="f">שולם עד היום (₪)</label>${inp('paidAmount', p.paidAmount, {type:'number', ph:'0'})}</div></div>
@@ -1563,7 +1560,7 @@ async function linkQuote(x, pid){
     while (nameTaken(name)) name = `${base} (${i++})`;
     const id = Store.newId('projects');
     await Store.set('projects', id, {name, clientName:x.toName||'', location:x.address||'', type:'workflow', kind, kindOther:'', urgency:'', wf:WF, stage:0, stageSince:today(), done:false,
-      description:'', deadline: kind === 'וילה' ? addMonths(today(), VILLA_MONTHS) : '', startDate:today(), contractAmount:x.total||null, paidAmount:null,
+      description:'', deadline:'', startDate:today(), contractAmount:x.total||null, paidAmount:null,
       contacts:{client:{name:x.toName||''}}, subtasks:[], docs:[], reports:[], createdAt:Date.now(), updatedAt:Date.now()});
     p = {id, docs:[]};
     toast(`נוצר פרויקט "${name}"`);
@@ -1932,8 +1929,9 @@ function pForm(p, type){
     <div><label class="f">כתובת</label><input class="in" name="location" value="${esc(p.location||'')}"></div></div>
     ${p.id ? '' : `<div class="g2"><div><label class="f">סוג הפרויקט</label><select class="in" name="kind" id="newKind"><option value="">— בחר —</option>${KINDS.map(k => `<option ${p.kind===k?'selected':''}>${k}</option>`).join('')}</select></div>
       <div id="newKindOther" style="grid-column:1/-1;${p.kind==='אחר'?'':'display:none'}"><label class="f">סוג הפרויקט (טקסט חופשי)</label><input class="in" name="kindOther" value="${esc(p.kindOther||'')}" placeholder="לדוגמה: מבנה ציבור, גשר הולכי רגל…"></div>
-      <div id="newUrgBox"><label class="f">רמת דחיפות</label><select class="in" name="urgency">${URG.map(x => `<option ${(p.urgency||'בינונית')===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
-      <div id="villaNote" class="hint" style="margin:0;${p.kind==='וילה'?'':'display:none'}">וילה: יעד של ${VILLA_MONTHS} חודשים מהיום ייקבע אוטומטית (${fmtD(addMonths(today(), VILLA_MONTHS))}), והדחיפות תתעדכן לבד לפי הזמן שנותר.</div>`}
+      <div id="newUrgBox"><label class="f">רמת דחיפות</label><select class="in" name="urgency"><option value="">— לא נקבעה —</option>${URG.map(x => `<option ${p.urgency===x?'selected':''}>${x}</option>`).join('')}</select></div>
+      <div><label class="f">תאריך יעד (לא חובה)</label><input class="in" type="date" name="deadline" value="${esc(p.deadline||'')}"></div></div>
+`}
   </div>`;
 }
 function dupWarning(name, existing, back){
@@ -1944,10 +1942,10 @@ function newProjectForm(vals){
   formOv({title:'פרויקט חדש', body:pForm(vals), ok:'צור פרויקט', onOk: fd => {
     const dup = nameTaken(fd.name); if (dup){ setTimeout(() => dupWarning(fd.name, dup, () => newProjectForm(fd)), 0); return; }
     const id = Store.newId('projects'), villa = fd.kind === 'וילה';
-    Store.set('projects', id, {name:fd.name.trim(), clientName:fd.clientName.trim(), location:fd.location.trim(), type:'workflow', kind:fd.kind||'', kindOther: fd.kind === 'אחר' ? (fd.kindOther||'').trim() : '', urgency: villa ? '' : (fd.urgency||''),
-      wf:WF, stage:0, stageSince:today(), done:false, description:'', deadline: villa ? addMonths(today(), VILLA_MONTHS) : '', startDate:today(),
+    Store.set('projects', id, {name:fd.name.trim(), clientName:fd.clientName.trim(), location:fd.location.trim(), type:'workflow', kind:fd.kind||'', kindOther: fd.kind === 'אחר' ? (fd.kindOther||'').trim() : '', urgency: fd.urgency||'',
+      wf:WF, stage:0, stageSince:today(), done:false, description:'', deadline: fd.deadline||'', startDate:today(),
       contractAmount:null, paidAmount:null, contacts:{client:{name:fd.clientName.trim()}}, subtasks:[], docs:[], reports:[], createdAt:Date.now(), updatedAt:Date.now()});
-    go('p-' + id); toast(villa ? `הפרויקט נוצר — יעד ל-${fmtD(addMonths(today(), VILLA_MONTHS))}` : 'הפרויקט נוצר'); }});
+    go('p-' + id); toast('הפרויקט נוצר'); }});
 }
 function backChooser(p){
   const st = p.stage||0;
@@ -1957,10 +1955,10 @@ function backChooser(p){
 }
 function moveStage(id, to){
   const p = S.projects.find(x => x.id === id); if (!p) return; const from = p.stage||0; if (from === to) return;
-  const prev = {stage:from, stageSince: p.stageSince || today(), urgencyManual: !!p.urgencyManual, subtasks: p.subtasks || []};
+  const prev = {stage:from, stageSince: p.stageSince || today(), subtasks: p.subtasks || []};
   const t = autoTasksFor(p, to, today(), true);
-  upd(p, Object.assign({stage:to, stageSince: today(), urgencyManual:false}, t ? {subtasks:t} : {}));
-  const sd = STAGE_DAYS[to] ? ` — יעד השלב בעוד ${STAGE_DAYS[to]} יום` : '';
+  upd(p, Object.assign({stage:to, stageSince: today()}, t ? {subtasks:t} : {}));
+  const sd = '';
   toast(`"${p.name}" עבר לשלב ${to+1}: ${STAGES[to].tab}${sd}${t && t.some(x => x.auto === 's' + to && !x.done) ? ' · נוספה משימה' : ''}`, {label:'בטל', fn:() => { const q = S.projects.find(x => x.id === id); if (q) upd(q, prev); }});
 }
 async function copyText(t){
@@ -2108,7 +2106,7 @@ document.addEventListener('toggle', e => { if (e.target.id === 'dirAdd') UI.dirA
 document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('arch')) UI.archOpen = e.target.open; }, true);
 document.addEventListener('change', e => {
   const el = e.target;
-  if (el.id === 'newKind'){ const v = el.value === 'וילה'; const n = $('#villaNote'), u = $('#newUrgBox'), o = $('#newKindOther'); if (n) n.style.display = v ? '' : 'none'; if (u) u.style.visibility = v ? 'hidden' : ''; if (o){ o.style.display = el.value === 'אחר' ? '' : 'none'; if (el.value === 'אחר') o.querySelector('input').focus(); } return; }
+  if (el.id === 'newKind'){ const o = $('#newKindOther'); if (o){ o.style.display = el.value === 'אחר' ? '' : 'none'; if (el.value === 'אחר') o.querySelector('input').focus(); } return; }
   if (el.id === 'docProject'){ const p = S.projects.find(x => x.id === el.value); const t = tplById(el.form.dataset.t); if (p && t) t.sections.forEach(sec => sec.fields.forEach(f => { if (f.from && p[f.from]){ const i = el.form.querySelector(`[name="${f.k}"]`); if (i) i.value = p[f.from]; } })); return; }
   if (el.id === 'fileIn'){ const p = curP(); if (p) upload([...el.files], p.id); el.value = ''; return; }
   const p = curP(); if (!p) return;
@@ -2117,10 +2115,7 @@ document.addEventListener('change', e => {
     const key = 's' + (p.stage||0), n = STAGE_DAYS[p.stage||0];
     const subtasks = (p.subtasks||[]).map(t => t.auto === key && !t.done && n ? Object.assign({}, t, {deadline: addDays(el.value, n)}) : t);
     upd(p, {stageSince: el.value, subtasks}); return; }
-  if (el.dataset.pf === 'urgency'){ upd(p, {urgency: el.value, urgencyManual: !!(el.dataset.auto && el.value)}); return; }
-  if (el.dataset.pf === 'startDate' && el.value && isVilla(p) && p.deadline === addMonths(projStart(p), VILLA_MONTHS)){
-    upd(p, {startDate: el.value, deadline: addMonths(el.value, VILLA_MONTHS)}); toast(`תאריך הפתיחה עודכן — היעד הסטנדרטי עודכן ל-${fmtD(addMonths(el.value, VILLA_MONTHS))}`); return; }
-  if (el.dataset.pf === 'kind' && el.value === 'וילה' && !p.deadline){ upd(p, {kind:'וילה', urgency:'', deadline: addMonths(projStart(p), VILLA_MONTHS)}); toast(`יעד סטנדרטי לווילה נקבע ל-${fmtD(addMonths(projStart(p), VILLA_MONTHS))}`); return; }
+  if (el.dataset.pf === 'urgency'){ upd(p, {urgency: el.value}); return; }
   if (el.dataset.pf){ let v = el.value.trim(); if (el.dataset.pf === 'name' && !v){ render(); return; } if (el.dataset.num) v = v === '' ? null : Math.max(0, Number(v)); if (getPath(p, el.dataset.pf) === v) return; upd(p, nest(el.dataset.pf.split('.'), v)); }
   if (el.dataset.tdone){
     const done = el.checked, id = el.dataset.tdone;
@@ -3383,7 +3378,7 @@ function lConvertForm(l){
       const contacts = {client:{name:(fd.cname||'').trim(), phone:(fd.cphone||'').trim(), email:(fd.cemail||'').trim()}};
       if ((fd.aname||'').trim() || (fd.aphone||'').trim() || (fd.aemail||'').trim()) contacts.architect = {name:(fd.aname||'').trim(), phone:(fd.aphone||'').trim(), email:(fd.aemail||'').trim()};
       Store.set('projects', id, {name, clientName:contacts.client.name, location:(fd.location||'').trim(), type:'workflow', kind:fd.kind||'', kindOther:'', urgency:'',
-        wf:WF, stage:0, stageSince:today(), done:false, description:(fd.desc||'').trim(), deadline: villa ? addMonths(today(), VILLA_MONTHS) : '', startDate:today(),
+        wf:WF, stage:0, stageSince:today(), done:false, description:(fd.desc||'').trim(), deadline:'', startDate:today(),
         contractAmount: fd.amount !== '' && fd.amount != null ? +fd.amount : null, paidAmount:null, contacts, subtasks:[],
         docs: l.proposal && fd.withdoc ? [{id:rid(), fid:l.proposal.fid, name:l.proposal.name, size:l.proposal.size||0, at:l.proposal.at||Date.now()}] : [],
         reports:[{id:rid(), date:today(), text:hist, by, at:Date.now()}], fromLead:{addedAt:l.addedAt||'', sentDate:l.sentDate||'', price:l.price ?? null}, createdAt:Date.now(), updatedAt:Date.now()});
@@ -3436,6 +3431,7 @@ document.addEventListener('change', e => {
 document.addEventListener('input', e => { if (e.target.id === 'lQ'){ UI.lf.q = e.target.value; const L = $('#lList'); if (L){ L.innerHTML = leadsList(); lock(L); } } });
 
 Object.assign(A, LA);
+A.clrdeadline = () => { const p = curP(); if (p){ upd(p, {deadline:''}); toast('תאריך היעד הוסר'); } };
 ['leads','lopen','lfilter','lview','ldl'].forEach(k => READONLY_OK.add(k));
 /* חיפוש פרויקטים לפי שם */
 function searchHits(q){
