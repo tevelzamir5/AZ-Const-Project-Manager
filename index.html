@@ -3001,7 +3001,7 @@ const PKDRAFT = 'azc-pk-draft';
 const PK_TYPES = ['יסודות','רצפה','תקרה','גג'];
 const PK_ELEMS = ['יסודות','רצפה','תקרה','גג','ממ"ד','קירות','עמודים','מדרגות'];
 function newPk(){ return {projectId:'', to:'', date:today(), project:'', cname:'', cphone:'', ccomp:'', cmail:'', idate:'', itime:'', types:[], other:'',
-  ename:'אברהם זמיר', ok1:true, ok2:false, elems:[], detail:'', notes:'', photos:[], csig:'', esig:'', useStamp:true}; }
+  ename:'אברהם זמיר', ok1:true, ok2:false, elems:[], elemsOther:'', detail:'', notes:'', photos:[], csig:'', esig:'', useStamp:true}; }
 function savePk(){
   try { localStorage.setItem(PKDRAFT, JSON.stringify(UI.pk)); }
   catch(e){ try { localStorage.setItem(PKDRAFT, JSON.stringify(Object.assign({}, UI.pk, {photos:[]}))); } catch(e2){}
@@ -3040,6 +3040,7 @@ function pkView(){
         <label class="pkck"><input type="checkbox" data-pb="ok1" ${c.ok1 ? 'checked' : ''}> בדקתי את הזיון כאמור בסעיף 1 לעיל ומאשר היציקה בכפוף להערות מטה.</label>
         <label class="pkck"><input type="checkbox" data-pb="ok2" ${c.ok2 ? 'checked' : ''}> לאור האישור כאמור בסעיף 1 לעיל אני מאשר את היציקה הנ"ל.</label></div>
       <div style="grid-column:1/-1"><label class="f">אלמנטים שנבדקו</label>${chips(PK_ELEMS, 'elems')}</div>
+      ${fi('elemsOther', 'אחר — פירוט', {full:true, ph:'לא חובה'})}
       ${fi('detail', 'פירוט הבדיקה', {full:true, ta:true, rows:2, ph:'לדוגמה: בדיקת יציקת רצפה במפלס 0.15- מגרש 250'})}
       ${fi('notes', 'הערות', {full:true, ta:true, rows:4, ph:'ליקויים, תיקונים נדרשים, תנאים לאישור…'})}
       <div style="grid-column:1/-1"><label class="f">צילומים מהאתר</label>
@@ -3082,7 +3083,7 @@ async function buildPkPdf(c){
   const FR = await doc.embedFont(b64bytes(DAVID_R), {subset:true}), FB = await doc.embedFont(b64bytes(DAVID_B), {subset:true}), FH = await doc.embedFont(b64bytes(HEEBO_TTF), {subset:true});
   const stamp = await doc.embedPng(b64bytes(SIG_PNG));
   const logo = await doc.embedJpg(b64bytes(LOGO_JPG)), icPhone = await doc.embedPng(b64bytes(ICON_PHONE)), icMail = await doc.embedPng(b64bytes(ICON_MAIL));
-  const black = PDFLib.rgb(0,0,0), ink = PDFLib.rgb(0.04,0.16,0.42);
+  const black = PDFLib.rgb(0,0,0), ink = black;
   const has = (f, ch) => { try { return f.embedder.font.hasGlyphForCodePoint(ch.codePointAt(0)); } catch(e){ return true; } };
   const fontOf = x => { const f = x.b ? FB : FR; return has(f, x.c) ? f : FH; };
   const cw = (x, sz) => fontOf(x).widthOfTextAtSize(x.c, sz);
@@ -3159,7 +3160,7 @@ async function buildPkPdf(c){
   segs([{t:'אני'}, {v:c.ename, w:150}, {t:'מטעם חברת A.Z קונסטרוקציה ופיקוח מאשר כדלקמן:'}], R - 20); y += LH;
   box(R - 20, y, c.ok1); drawLine(richItems('בדקתי את הזיון כאמור בסעיף 1 לעיל ומאשר היציקה בכפוף להערות מטה.'), R - 38, y + SZ, SZ); y += LH;
   box(R - 20, y, c.ok2); drawLine(richItems('לאור האישור כאמור בסעיף 1 לעיל אני מאשר את היציקה הנ"ל.'), R - 38, y + SZ, SZ); y += LH + 2;
-  segs([{t:'אלמנטים שנבדקו:'}, {v:c.elems.join(' / '), w:300}], R - 20); y += LH;
+  segs([{t:'אלמנטים שנבדקו:'}, {v:c.elems.concat((c.elemsOther||'').trim() ? [c.elemsOther.trim()] : []).join(' / '), w:300}], R - 20); y += LH;
   { const lines = wrap(richItems((c.detail||'').replace(/\s*\n\s*/g, ' ')), R - 20 - L - 50, SZ);
     const pw = tw('פירוט:', SZ); drawLine(richItems('פירוט:'), R - 20, y + SZ, SZ);
     (lines.length ? lines : [[]]).forEach((ln, i) => { page.drawLine({start:{x: L, y: H - y - SZ - 3}, end:{x: R - 25 - pw, y: H - y - SZ - 3}, thickness: 0.6, color: black}); if (ln.length) drawLine(ln.map(x => Object.assign({}, x)), R - 30 - pw, y + SZ, SZ, {color: ink}); y += LH; }); }
@@ -3183,8 +3184,7 @@ async function buildPkPdf(c){
       let im; try { im = await doc.embedJpg(dataUrlBytes(c.photos[i + j].src)); } catch(e){ continue; }
       const col = j % 2, row = Math.floor(j / 2), cx = col === 0 ? R - cellW / 2 : L + cellW / 2, top = y + row * (cellH + gap);
       const s = Math.min(cellW / im.width, cellH / im.height), w = im.width * s, h = im.height * s;
-      page.drawRectangle({x: cx - cellW/2, y: H - top - cellH, width: cellW, height: cellH, borderWidth: 0.6, borderColor: PDFLib.rgb(0.6,0.6,0.6)});
-      page.drawImage(im, {x: cx - w/2, y: H - top - cellH/2 - h/2, width: w, height: h});
+      page.drawImage(im, {x: cx - w/2, y: H - top - h, width: w, height: h});
     }
   }
   return await doc.save();
@@ -3216,7 +3216,7 @@ const PKA = {
     try { let bytes = null; if (x.fid && S.mode === 'cloud'){ try { const b = await loadPdf({fid:x.fid}); bytes = new Uint8Array(await b.arrayBuffer()); } catch(e){} }
       if (!bytes) bytes = await buildPkPdf(Object.assign(newPk(), x.c)); sqDownload(x.fileName || 'פיקוח עליון.pdf', bytes); } catch(e){ console.error(e); toast('לא הצלחנו להוריד את הטופס'); } },
   pkdup: el => { const x = S.pkforms.find(z => z.id === el.dataset.id); if (!x) return;
-    UI.pk = Object.assign(newPk(), x.c, {date:today(), idate:'', itime:'', ok1:true, ok2:false, elems:[], types:[], other:'', detail:'', notes:'', photos:[], csig:'', esig:''}); savePk();
+    UI.pk = Object.assign(newPk(), x.c, {date:today(), idate:'', itime:'', ok1:true, ok2:false, elems:[], elemsOther:'', types:[], other:'', detail:'', notes:'', photos:[], csig:'', esig:''}); savePk();
     if (route().doc === 'pk') rerenderPk(); else go('doc-pk'); window.scrollTo(0, 0); toast('נפתח טופס חדש עם פרטי הפרויקט והקבלן'); },
   pkdel: el => { const x = S.pkforms.find(z => z.id === el.dataset.id); if (!x) return;
     confirmOv(`למחוק את הטופס של "${x.project || 'ללא שם'}" מהרשימה?`, () => { if (x.fid && !S.projects.some(p => (p.docs||[]).some(d => d.fid === x.fid))) deleteFile(x.fid); Store.remove('pkforms', x.id); }); }
