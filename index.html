@@ -368,6 +368,7 @@ main.hr-fade > *:not(.hrhero){animation:hrFade .28s ease-out both}
 .pkck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}.pkck input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--green)}
 .cphadd{cursor:pointer;border-style:dashed;color:var(--green);font-weight:600}
 .qfmt{position:sticky;top:64px;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.qcost{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.qcost .qref{width:130px;flex:0 0 130px;padding:4px 8px;font-size:14px;direction:rtl;text-align:center;background:#fff}
 .qauto{flex:1;background:var(--soft);border-radius:8px;padding:9px 11px;color:var(--ink2)}
 table.qpay{width:100%;border-collapse:collapse}
 .qpay th{text-align:right;font-size:13px;color:var(--muted);font-weight:600;padding:4px}
@@ -1533,7 +1534,10 @@ const qPctSum = q => q.pay.reduce((a, r) => a + (Number(r.p)||0), 0);
 function qAmounts(q){ const T = qTotal(q); return q.pay.map(r => Math.round(T * (Number(r.p)||0) / 100)); }
 function supRef(q){ const i = q.scope.findIndex(s => /פיקוח/.test(s)); return '1.' + (i >= 0 ? i + 1 : q.scope.length); }
 function qScopeText(q, s){ const a = (q.address||'').trim(); return a ? s.replace(/\{כתובת\}/g, a) : s.replace(/,?\s*ב?\{כתובת\}/g, ''); }
-function qCost1(q){ const n = q.scope.filter(s => s.trim()).length; return `עלות סעיפים 1.1-1.${n} הינה **${nf(qTotal(q))} ₪**, בתוספת מע"מ ע"פ חוק.`; }
+const qRefAuto = q => `1.1-1.${q.scope.filter(s => s.trim()).length}`;
+const qRef = q => (q.cost1Ref || '').trim() || qRefAuto(q);
+const qCostTail = q => `הינה **${nf(qTotal(q))} ₪**, בתוספת מע"מ ע"פ חוק.`;
+function qCost1(q){ const r = qRef(q); return `עלות ${/[-–,]|ו/.test(r) ? 'סעיפים' : 'סעיף'} ${r} ${qCostTail(q)}`; }
 
 /* --- טופס --- */
 function quoteView(){
@@ -1611,7 +1615,7 @@ function quoteMain(){
     <div class="fs"><h2>2. עלויות</h2>
       <div class="row" style="margin-bottom:10px"><label class="f" style="margin:0">סכום כולל (₪, לפני מע"מ) <span class="req">*</span></label>
         <input class="in" data-q="total" value="${esc(q.total)}" inputmode="numeric" placeholder="0" style="width:170px;font-weight:700"></div>
-      <div class="qitem"><span class="qn">2.1</span><div class="qauto" id="qCost1">${esc(qCost1(q)).replace(/\*\*/g, '')}</div><span style="width:32px"></span></div>
+      <div class="qitem"><span class="qn">2.1</span><div class="qauto qcost"><span>עלות סעיפים</span><input class="in qref" data-q="cost1Ref" value="${esc(q.cost1Ref||'')}" placeholder="${esc(qRefAuto(q))}" title="אילו סעיפים כלולים במחיר — השאר ריק לחישוב אוטומטי (כל סעיפי פרק 1)"><span id="qCost1">${esc(qCostTail(q)).replace(/\*\*/g, '')}</span></div><span style="width:32px"></span></div>
       ${item('2.2', 'changes', q.changes)}
       ${item('2.3', 'sup', q.sup)}
       <div class="muted sm" style="margin:-2px 0 8px 0;padding-right:44px">{סעיף פיקוח} יוחלף אוטומטית במספר סעיף הפיקוח (כרגע: <b id="qSupRef">${supRef(q)}</b>).</div>
@@ -1666,7 +1670,8 @@ function updateQuoteCalc(){
   const s = $('#qPctSum'); if (s){ s.textContent = sum + '%'; s.classList.toggle('bad', sum !== 100); }
   const w = $('#qPctWarn'); if (w){ w.style.display = sum === 100 ? 'none' : ''; w.textContent = `סכום האחוזים חייב להיות 100% (כרגע ${sum}%)`; }
   const t = $('#qTotAmt'); if (t) t.textContent = nf(qTotal(q)) + ' ₪';
-  const c = $('#qCost1'); if (c) c.textContent = qCost1(q).replace(/\*\*/g, '');
+  const c = $('#qCost1'); if (c) c.textContent = qCostTail(q).replace(/\*\*/g, '');
+  const rf = document.querySelector('[data-q=cost1Ref]'); if (rf) rf.placeholder = qRefAuto(q);
   const r = $('#qSupRef'); if (r) r.textContent = supRef(q);
 }
 
@@ -1678,8 +1683,9 @@ function bidiItems(items){
   for (let i = 0; i < ty.length; i++) if (ty[i] === 'N'){
     let j = i; while (j < ty.length && ty[j] === 'N') j++;
     const prev = i > 0 ? ty[i-1] : 'R', next = j < ty.length ? ty[j] : 'R';
-    // מספרים עם פסיק/נקודה/מקף ביניהם נשארים יחד (19,000 / 1.1-1.7)
-    const t = prev === next ? prev : 'R';
+    // מספרים עם פסיק/נקודה/מקף ביניהם נשארים יחד (19,000 / 1.1-1.7), אבל רשימה "1.1-1.3, 1.5" מתפצלת כמו בדפדפן
+    const listSep = prev === 'L' && next === 'L' && /[0-9]/.test(items[i-1].c) && /[0-9]/.test(items[j].c) && items.slice(i, j).some(x => x.c === ' ') && items.slice(i, j).some(x => x.c === ',');
+    const t = listSep ? 'R' : prev === next ? prev : 'R';
     for (let k = i; k < j; k++) ty[k] = t; i = j - 1;
   }
   const runs = []; items.forEach((it, i) => { const last = runs[runs.length-1]; if (last && last.t === ty[i]) last.s.push(it); else runs.push({t:ty[i], s:[it]}); });
